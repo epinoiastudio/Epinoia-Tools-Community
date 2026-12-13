@@ -1,3 +1,4 @@
+import {locale,localDecimal} from './locale';
 import {Document,Page,Text,View,Image,StyleSheet,pdf} from '@react-pdf/renderer';
 import {calculate,money,formatDate,partyLines,ink,decimal,documentName,documentDisclaimer,type Quote} from './model';
 import {normalizeDesign,fonts,corner,rowPadding,logoDimensions,tint} from './design';
@@ -19,8 +20,8 @@ export function QuoteDocument({q}:{q:Quote}){
  grand:{flexDirection:'row',justifyContent:'space-between',gap:8,padding:10,borderRadius:r,marginTop:7,fontSize:12,fontFamily:bold,backgroundColor:plain||executive?soft:accent,color:plain||executive?dark:ink(accent),borderTopWidth:editorial?1:0,borderTopColor:accent},
  note:{marginTop:d.density==='compact'?9:14},foot:{position:'absolute',bottom:24,left:40,right:40,borderTopWidth:.6,borderTopColor:line,paddingTop:8,fontSize:8,color:muted,flexDirection:'row',justifyContent:'space-between'}});
  const t=calculate(q),rows=[['Subtotale',money(t.subtotal)],...(q.discountType!=='none'?[['Sconto','- '+money(t.discount)]]:[]),...(q.taxEnabled?[['Imponibile',money(t.base)],['Imposta '+q.taxRate+'%',money(t.tax)]]:[])];
- const qty=(v:string)=>v.trim().replace('.',',');
- return <Document title={documentName(q)+' '+q.number} author={q.issuer.name} language="it"><Page size="A4" style={s.page} wrap>
+ const qty=(v:string)=>localDecimal(v.trim());
+ return <Document title={documentName(q)+' '+q.number} author={q.issuer.name} language={locale}><Page size="A4" style={s.page} wrap>
  <View style={s.top} wrap={false}><View style={s.headCopy}><Text style={s.label}>{q.kind==='proforma'?'DOCUMENTO NON FISCALE':'OFFERTA COMMERCIALE'}</Text><Text style={s.headline}>{documentName(q)}</Text><Text>Rif. {q.number} · {formatDate(q.date)}</Text>{q.expiry&&<Text>{q.kind==='proforma'?'Pagamento entro':'Valido fino al'} {formatDate(q.expiry)}</Text>}</View>{q.logo?<View style={s.logoFrame}><Image src={q.logo} style={s.logo}/></View>:null}</View>
  <View style={s.parties}>{[[q.issuer,'DA'],[q.client,'PER']].map(([p,label],i)=>{const party=p as Quote['issuer'];return <View key={i} style={s.party}><Text style={s.label}>{label as string}</Text><Text style={s.name}>{party.name}</Text>{partyLines(party).map((text,j)=><Text key={j}>{text}</Text>)}</View>})}</View>
  {q.kind==='proforma'&&<Text style={{fontSize:9,color:muted,marginBottom:12}}>Documento informativo privo di validità fiscale. Non sostituisce una fattura.</Text>}{q.title&&<Text style={s.title} minPresenceAhead={18}>{q.title}</Text>}{q.description&&<Text style={s.description}>{q.description}</Text>}

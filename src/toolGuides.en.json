@@ -1,0 +1,100 @@
+{
+  "quote": {
+    "heading": "How to create a professional PDF quote",
+    "intro": "A clear quote helps clients understand what they will receive, at what price and under which terms. Choose a template, customise the document with your logo and colours, and check the total before exporting.",
+    "steps": [
+      "Enter the parties' details and the work reference.",
+      "Describe each item, quantity and price; check applicable discounts and taxes.",
+      "Add payment terms, delivery times and validity. Check the PDF and export it."
+    ],
+    "tip": "For a job costing €300 plus an additional €150 item, listing both activities explicitly helps avoid misunderstandings. Save the draft to your local archive or export a JSON file if you want to reuse it.",
+    "related": [
+      "price",
+      "proforma"
+    ]
+  },
+  "proforma": {
+    "heading": "How to prepare a PDF pro forma invoice",
+    "intro": "A pro forma invoice summarises amounts and terms before the actual invoice is issued. It is a non-tax document, not an electronic invoice or a substitute for an invoice.",
+    "steps": [
+      "Start with a blank document or an existing quote.",
+      "Check references, descriptions, prices and payment terms.",
+      "Customise the template, check the PDF and download it to your device."
+    ],
+    "tip": "Keep quotes and pro forma invoices clearly distinct. Check your tax circumstances before using the document: this tool does not determine invoicing obligations.",
+    "related": [
+      "quote",
+      "planner"
+    ]
+  },
+  "price": {
+    "heading": "Margin, markup and selling price: how to calculate them",
+    "intro": "Margin and markup both measure profit, but against different bases. Percentage margin is profit divided by the selling price; percentage markup is profit divided by cost.",
+    "steps": [
+      "Enter the costs of the work or product using a consistent basis for calculation.",
+      "Choose a pricing, margin, markup or hourly rate method and compare the results.",
+      "Transfer the chosen price to a quote or pro forma invoice and review the terms."
+    ],
+    "tip": "Example: cost €80, price €100, profit €20. The margin is 20%, while the markup is 25%. These calculations use the entered price and costs; they are not an estimate of taxable profit.",
+    "related": [
+      "quote",
+      "planner"
+    ]
+  },
+  "qr": {
+    "heading": "How to create a static QR code for links and contact details",
+    "intro": "A static QR code contains the chosen data directly in the code. You can use it for a webpage, text, a WhatsApp link, an email or a Wi-Fi network without a redirect service.",
+    "steps": [
+      "Choose the content type and enter the required information.",
+      "Customise the style with sufficient contrast and check the local decoding result.",
+      "Download PNG for digital use or SVG for scaling without losing sharpness."
+    ],
+    "tip": "Test the code with your phone before printing. If the destination changes, regenerate the QR code. Do not share Wi-Fi codes with anyone who should not know the password.",
+    "related": [
+      "brand",
+      "images"
+    ]
+  },
+  "images": {
+    "heading": "How to compress, convert and resize images online",
+    "intro": "Optimise images before adding them to a website, sending them or using them in design materials. Conversion and resizing take place in the browser, without uploading files to a server.",
+    "steps": [
+      "Add the images you want to process, including batches.",
+      "Choose JPG, PNG or WebP and set dimensions, quality or target file size where available.",
+      "Check the preview, resolution and resulting file size, then download the results."
+    ],
+    "tip": "Reduce pixel dimensions first when you do not need a high resolution. A target file size is indicative: the result depends on the content, format and settings. Keep the originals.",
+    "related": [
+      "brand",
+      "qr"
+    ]
+  },
+  "brand": {
+    "heading": "How to create a colour palette and brand kit",
+    "intro": "A consistent visual identity helps make documents, graphics and webpages recognisable. Define colours and fonts, check contrast and collect your choices in a reusable kit.",
+    "steps": [
+      "Create or edit your palette and identify primary, secondary and background colours.",
+      "Pair fonts, check contrast and review the brand preview.",
+      "Export the PDF kit, CSS variables and PNG icons using the tool's available options."
+    ],
+    "tip": "Check both light text on a dark background and dark text on a light background. Reuse the same identity in your documents without sacrificing readability or hierarchy.",
+    "related": [
+      "images",
+      "quote"
+    ]
+  },
+  "planner": {
+    "heading": "How to organise a project with deadlines, budget and payments",
+    "intro": "A work plan makes tasks, deadlines and agreed amounts visible. It is useful for freelancers and small businesses that want to track project progress without a complex management system.",
+    "steps": [
+      "Define phases and assign a deadline and status to each one.",
+      "Enter the budget and record payments, including partial payments, to see what remains.",
+      "Review the summary, save the plan locally and export it as PDF or JSON."
+    ],
+    "tip": "For a €600 project, splitting tasks into preparation, development and delivery helps track progress. The plan does not replace accounting.",
+    "related": [
+      "price",
+      "quote"
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Epinoia Tools Community
 
-A browser-based, local-first toolbox for freelancers and small businesses. This community edition is derived from Epinoia Tools v2.7.0. It is independent of the hosted commercial site and requires no account, backend or API key.
+A browser-based, local-first toolbox for freelancers and small businesses. This community edition is derived from Epinoia Tools v3.1.1. It is independent of the hosted commercial site and requires no account, backend or API key.
 
 **Try the free live demo:** https://epinoia-tools-community.pages.dev/
 
@@ -14,7 +14,7 @@ A browser-based, local-first toolbox for freelancers and small businesses. This 
 - Project Planner: milestones, budget, payments and exports.
 - Local archive using IndexedDB, with explicit saving and import/export.
 
-The interface is currently in Italian. The project is intended to be useful and maintainable as open source, with no paid service required for development.
+The interface is available in English and Italian. Language is selected automatically from browser preferences, and can be changed manually. PDF labels and number/date formatting follow the selected language. The project is intended to be useful and maintainable as open source, with no paid service required for development.
 
 ## Development
 
@@ -39,4 +39,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 
 ## License
 
-Original source code and documentation are intended to be MIT licensed upon approval by their rights holder. See [LICENSE](LICENSE). Third-party software, fonts, and assets retain their respective licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The Epinoia name is used to identify the project; the license does not grant rights to the official Studio marks, logos or endorsement. The original hosted service is separate.
+Original source code and documentation are MIT licensed. See [LICENSE](LICENSE). Third-party software, fonts, and assets retain their respective licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The Epinoia name is used to identify the project; the license does not grant rights to the official Studio marks, logos or endorsement. The original hosted service is separate.

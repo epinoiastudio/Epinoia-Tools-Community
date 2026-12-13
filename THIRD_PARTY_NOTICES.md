@@ -105,3 +105,5 @@ Manrope is distributed under the [SIL Open Font License 1.1](public/licenses/Man
 | `yoga-layout` | 3.2.1 | MIT |
 
 The development-only entries in [package-lock.json](package-lock.json) declare MIT, ISC, Apache-2.0 or BSD-3-Clause terms. Their upstream licenses apply when redistributing the development tooling.
+
+DM Sans (font file `public/dm-sans.woff2`) is distributed under SIL Open Font License 1.1; see `public/licenses/DMSans-OFL.txt`. The font is not covered by the project's MIT license.

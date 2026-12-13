@@ -1,3 +1,4 @@
+import {locale} from './locale';
 import {orderArchive} from './sessionModel';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {FolderOpen,FileText,ReceiptText,Calculator,QrCode,Image as ImageIcon,Palette,CalendarDays,Plus,Upload,Download,Copy,Trash2,ArrowRight,PenLine,Search,ShieldCheck,X} from 'lucide-react';
@@ -20,7 +21,7 @@ export function ArchivePage({heading,onNew,onOpenQuote,onOpenWork,onQuoteChange,
  useEffect(()=>{mounted.current=true;heading.current?.focus({preventScroll:true});refresh().catch(()=>{if(mounted.current)setError('Archivio non accessibile. I dati non sono stati eliminati.')}).finally(()=>{if(mounted.current)setLoading(false)});return()=>{mounted.current=false}},[]);
  const action=async(fn:()=>Promise<void>,message:string)=>{if(lock.current)return;lock.current=true;setBusy(true);setError('');setNotice('');try{await fn();await refresh();if(mounted.current)setNotice(message)}catch(e){if(mounted.current)setError(e instanceof Error?e.message:'Operazione non riuscita.')}finally{lock.current=false;if(mounted.current)setBusy(false)}};
  const idOf=(e:Entry)=>e.kind+':'+e.id;
- const visible=entries.filter(e=>(filter==='all'||e.kind===filter)&&[e.name,e.detail,labels[e.kind]].join(' ').toLocaleLowerCase('it').includes(search.trim().toLocaleLowerCase('it')));
+ const visible=entries.filter(e=>(filter==='all'||e.kind===filter)&&[e.name,e.detail,labels[e.kind]].join(' ').toLocaleLowerCase(locale).includes(search.trim().toLocaleLowerCase(locale)));
  const doRename=(e:Entry)=>action(async()=>{const name=archiveName(rename?.name);if('q'in e){const q={...e.q,archiveName:name};await saveDraft(q);onQuoteChange(q,false)}else{const w={...e.w,name,updatedAt:new Date().toISOString()};await saveWork(w);onWorkChange(w,false)}setRename(null)},'Nome aggiornato.');
  const duplicate=(e:Entry)=>action(async()=>{const name=(e.name.slice(0,112)+' · copia').slice(0,120);if('q'in e)await saveDraft({...e.q,id:uid(),archiveName:name,number:'',items:e.q.items.map(i=>({...i,id:uid()}))});else await saveWork(makeWork(e.w.kind,name,e.w.data))},'Copia aggiunta all’archivio.');
  const remove=(e:Entry)=>{if(!window.confirm('Eliminare “'+e.name+'” dall’archivio locale? I file già scaricati non verranno rimossi.'))return;void action(async()=>{if('q'in e){await deleteDraft(e.id);onQuoteChange(e.q,true)}else{await deleteWork(e.id);onWorkChange(e.w,true)}},'Lavoro eliminato.')};

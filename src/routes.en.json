@@ -1,0 +1,94 @@
+[
+  {
+    "id": "home",
+    "page": "home",
+    "path": "/en/",
+    "title": "Epinoia Tools Community",
+    "description": "Seven free tools for documents, business, design and the web. Work directly in your browser, without an account.",
+    "public": true,
+    "locale": "en"
+  },
+  {
+    "id": "quote",
+    "page": "editor",
+    "kind": "quote",
+    "path": "/en/tools/quotes/",
+    "title": "Free PDF quote generator | Epinoia Tools Community",
+    "description": "Create professional quotes with your logo, five templates, discounts, tax calculations and PDF export. No account required.",
+    "public": true,
+    "locale": "en"
+  },
+  {
+    "id": "proforma",
+    "page": "editor",
+    "kind": "proforma",
+    "path": "/en/tools/pro-forma/",
+    "title": "Free PDF pro forma invoice generator | Epinoia Tools Community",
+    "description": "Customise a non-tax pro forma invoice with a logo, colours and templates. Start from scratch or from a quote and export to PDF.",
+    "public": true,
+    "locale": "en"
+  },
+  {
+    "id": "price",
+    "page": "price",
+    "path": "/en/tools/pricing-and-margins/",
+    "title": "Free margin and markup calculator | Epinoia Tools Community",
+    "description": "Calculate selling prices, margins, markups and hourly rates. Compare three scenarios and transfer the price into documents.",
+    "public": true,
+    "locale": "en"
+  },
+  {
+    "id": "qr",
+    "page": "qr",
+    "path": "/en/tools/qr-code/",
+    "title": "Free PNG and SVG QR code generator | Epinoia Tools Community",
+    "description": "Create static QR codes for links, text, WhatsApp, email and Wi-Fi with nine styles and local decoding verification.",
+    "public": true,
+    "locale": "en"
+  },
+  {
+    "id": "images",
+    "page": "images",
+    "path": "/en/tools/image-studio/",
+    "title": "Free online image compressor and resizer | Epinoia Tools Community",
+    "description": "Process PNG, JPG and WebP files in batches. Choose format, dimensions and target file size and download images without uploading.",
+    "public": true,
+    "locale": "en"
+  },
+  {
+    "id": "brand",
+    "page": "brand",
+    "path": "/en/tools/brand-studio/",
+    "title": "Free colour palette and brand kit generator | Epinoia Tools Community",
+    "description": "Create a custom palette, check contrast, pair fonts and generate a PDF kit, CSS variables and PNG icons.",
+    "public": true,
+    "locale": "en"
+  },
+  {
+    "id": "planner",
+    "page": "planner",
+    "path": "/en/tools/project-planner/",
+    "title": "Free project planner: deadlines and budgets | Epinoia Tools Community",
+    "description": "Organise projects, deadlines, budgets and partial payments. Export your work plan as PDF and JSON.",
+    "public": true,
+    "locale": "en"
+  },
+  {
+    "id": "drafts",
+    "page": "drafts",
+    "path": "/en/archive/",
+    "title": "Local archive | Epinoia Tools Community",
+    "description": "Find and manage work saved in your browser. No archive data is published.",
+    "public": false,
+    "locale": "en"
+  },
+  {
+    "id": "privacy",
+    "page": "privacy",
+    "path": "/en/privacy/",
+    "title": "Privacy and how it works | Epinoia Tools Community",
+    "description": "Learn how local processing, the archive and data handling work in Epinoia Tools.",
+    "public": false,
+    "locale": "en"
+  }
+]

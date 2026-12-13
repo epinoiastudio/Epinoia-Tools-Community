@@ -1,1 +1,2 @@
-import {defineConfig} from 'vitest/config';export default defineConfig({test:{include:['tests/**/*.test.{ts,tsx}','src/**/*.test.{ts,tsx}']},esbuild:{jsx:'automatic'}});
+import {localizePlugin} from './scripts/localize.mjs';
+import {defineConfig} from 'vitest/config';export default defineConfig({plugins:[localizePlugin()],test:{include:['tests/**/*.test.{ts,tsx}','src/**/*.test.{ts,tsx}']},esbuild:{jsx:'automatic'}});

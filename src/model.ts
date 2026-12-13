@@ -1,3 +1,4 @@
+import {localMoney,localDateLabel} from './locale';
 import Decimal from 'decimal.js';
 import {type Design,defaultDesign,normalizeDesign} from './design';
 const MoneyDecimal=Decimal.clone({precision:60,rounding:Decimal.ROUND_HALF_UP});
@@ -24,8 +25,8 @@ export function decimal(s:string){if(typeof s!=='string'||!/^\d{1,12}([.,]\d{0,6
 const round=(v:Decimal)=>v.toDecimalPlaces(2,Decimal.ROUND_HALF_UP);
 const zero=()=>new MoneyDecimal(0);
 export function calculate(q:Quote){const lines=q.items.map(i=>round((decimal(i.quantity)??zero()).times(decimal(i.price)??zero())));const subtotal=lines.reduce((a,b)=>a.plus(b),zero());const d=decimal(q.discount)??zero();const discount=q.discountType==='none'?zero():round(MoneyDecimal.min(subtotal,q.discountType==='percent'?subtotal.times(MoneyDecimal.min(d,100)).div(100):d));const base=subtotal.minus(discount);const tax=q.taxEnabled?round(base.times(MoneyDecimal.min(decimal(q.taxRate)??zero(),100)).div(100)):zero();return {lines,subtotal,discount,base,tax,total:base.plus(tax)}}
-export function money(v:Decimal){const [integer,fraction]=v.toFixed(2).split('.');return integer.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+fraction+' €'}
-export function formatDate(s:string){return /^\d{4}-\d{2}-\d{2}$/.test(s)?s.split('-').reverse().join('/'):'—'}
+export function money(v:Decimal){return localMoney(v.toFixed(2))}
+export function formatDate(s:string){return localDateLabel(s)}
 function dateValid(s:string){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T12:00:00');return !isNaN(d.getTime())&&localDate(d)===s}
 export function errors(q:Quote):string[]{const e:string[]=[];if(!q.issuer.name.trim())e.push('Inserisci il nome del professionista.');if(!q.client.name.trim())e.push('Inserisci il nome del cliente.');if(!q.number.trim())e.push(q.kind==='proforma'?'Inserisci il riferimento della pro forma.':'Inserisci il numero del preventivo.');if(!dateValid(q.date))e.push('Inserisci una data di emissione valida.');if(q.expiry&&(!dateValid(q.expiry)||q.expiry<q.date))e.push('La scadenza deve essere uguale o successiva alla data di emissione.');if(!q.items.length)e.push('Aggiungi almeno una voce.');q.items.forEach((i,n)=>{if(!i.title.trim()||!decimal(i.quantity)?.gt(0)||decimal(i.price)===null||!/^[0-9]{1,12}([.,][0-9]{0,2})?$/.test(i.price.trim()))e.push('Voce '+(n+1)+': titolo, quantità positiva e prezzo con massimo due decimali obbligatori.')});if(q.discountType!=='none'){const d=decimal(q.discount);if(!d||(q.discountType==='percent'?d.gt(100):d.gt(calculate(q).subtotal)))e.push('Controlla lo sconto: non può superare il totale o il 100%.')}if(q.taxEnabled&&(!decimal(q.taxRate)||decimal(q.taxRate)!.gt(100)))e.push('Inserisci un’imposta tra 0 e 100%.');return e}
 const str=(v:unknown,max=5000)=>typeof v==='string'&&v.length<=max?v:(()=>{throw Error('Campo non valido')})();
