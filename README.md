@@ -2,6 +2,8 @@
 
 A browser-based, local-first toolbox for freelancers and small businesses. This community edition is derived from Epinoia Tools v2.7.0. It is independent of the hosted commercial site and requires no account, backend or API key.
 
+**Try the free live demo:** https://epinoia-tools-community.pages.dev/
+
 ## What it includes
 
 - Quotes and non-fiscal pro forma documents: five layouts, local PDF and JSON exports.
