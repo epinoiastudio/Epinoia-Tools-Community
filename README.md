@@ -1,0 +1,40 @@
+# Epinoia Tools Community
+
+A browser-based, local-first toolbox for freelancers and small businesses. This community edition is derived from Epinoia Tools v2.7.0. It is independent of the hosted commercial site and requires no account, backend or API key.
+
+## What it includes
+
+- Quotes and non-fiscal pro forma documents: five layouts, local PDF and JSON exports.
+- Price and margin calculator with decimal arithmetic and scenario comparison.
+- Static QR codes: PNG/SVG export and local decoding checks.
+- Image Studio: resize, compress and convert supported images locally.
+- Brand Studio: palettes, contrast checks, reusable design kits.
+- Project Planner: milestones, budget, payments and exports.
+- Local archive using IndexedDB, with explicit saving and import/export.
+
+The interface is currently in Italian. The project is intended to be useful and maintainable as open source, with no paid service required for development.
+
+## Development
+
+Use Node.js 22 (latest patched release within that major) and npm. Use the committed lockfile for reproducible installs.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm test
+npm run build
+npm run dev
+```
+
+Open the local address printed by Vite. The development server is bound to loopback by default. `npm run preview` serves the built application locally. This edition does not deploy automatically or advertise a production sitemap. Hosting is the operator's responsibility. The private hosted edition is not an upstream remote of this repository.
+
+## Privacy and limitations
+
+Work content is processed in the browser. Saving is explicit. IndexedDB, preferences, PDFs and exported JSON are not application-encrypted: do not treat them as a secure vault. Do not share real customer data in issues, screenshots or fixtures. A deployed site's operator may process technical request metadata. Quotes and pro forma documents are not tax invoices; confirm applicable requirements independently. Test actual PDFs, image outputs and QR scans before relying on them.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). Use synthetic data for all examples and tests. Security issues should not be disclosed in public issues before coordinated remediation.
+
+## License
+
+Original source code and documentation are intended to be MIT licensed upon approval by their rights holder. See [LICENSE](LICENSE). Third-party software, fonts, and assets retain their respective licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The Epinoia name is used to identify the project; the license does not grant rights to the official Studio marks, logos or endorsement. The original hosted service is separate.

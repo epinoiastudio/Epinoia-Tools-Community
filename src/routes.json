@@ -1,0 +1,84 @@
+[
+  {
+    "id": "home",
+    "page": "home",
+    "path": "/",
+    "title": "Epinoia Tools Community",
+    "description": "Sette strumenti gratuiti per documenti, business, design e web. Lavora direttamente nel browser, senza registrazione.",
+    "public": true
+  },
+  {
+    "id": "quote",
+    "page": "editor",
+    "kind": "quote",
+    "path": "/strumenti/preventivi/",
+    "title": "Generatore preventivi PDF gratuito | Epinoia Tools Community",
+    "description": "Crea preventivi professionali con logo, cinque modelli, calcolo di sconti e imposte ed esportazione PDF. Nessun account.",
+    "public": true
+  },
+  {
+    "id": "proforma",
+    "page": "editor",
+    "kind": "proforma",
+    "path": "/strumenti/pro-forma/",
+    "title": "Generatore fattura pro forma PDF gratuito | Epinoia Tools Community",
+    "description": "Personalizza una fattura pro forma non fiscale con logo, colori e modelli. Crea da zero o da un preventivo, esporta in PDF.",
+    "public": true
+  },
+  {
+    "id": "price",
+    "page": "price",
+    "path": "/strumenti/prezzi-e-margini/",
+    "title": "Calcolo margine e ricarico: calcolatore gratuito | Epinoia Tools Community",
+    "description": "Calcola il prezzo di vendita, il margine, il ricarico e la tariffa oraria. Confronta tre scenari e trasferisci il prezzo nei documenti.",
+    "public": true
+  },
+  {
+    "id": "qr",
+    "page": "qr",
+    "path": "/strumenti/qr-code/",
+    "title": "Generatore QR Code gratuito PNG e SVG | Epinoia Tools Community",
+    "description": "Crea QR Code statici per link, testo, WhatsApp, email e Wi-Fi con nove stili e verifica di decodifica locale.",
+    "public": true
+  },
+  {
+    "id": "images",
+    "page": "images",
+    "path": "/strumenti/studio-immagini/",
+    "title": "Comprimi e ridimensiona immagini online gratis | Epinoia Tools Community",
+    "description": "Elabora PNG, JPG e WebP, anche in gruppo. Personalizza formato, dimensioni e peso obiettivo e scarica le immagini senza upload.",
+    "public": true
+  },
+  {
+    "id": "brand",
+    "page": "brand",
+    "path": "/strumenti/brand-studio/",
+    "title": "Generatore palette colori e brand kit gratuito | Epinoia Tools Community",
+    "description": "Crea una palette personalizzata, controlla il contrasto, abbina i font e genera un kit PDF, CSS e icone PNG.",
+    "public": true
+  },
+  {
+    "id": "planner",
+    "page": "planner",
+    "path": "/strumenti/project-planner/",
+    "title": "Planner progetti gratuito: scadenze e budget | Epinoia Tools Community",
+    "description": "Organizza i progetti, le scadenze, il budget e i pagamenti anche parziali. Esporta il piano di lavoro in PDF e JSON.",
+    "public": true
+  },
+  {
+    "id": "drafts",
+    "page": "drafts",
+    "path": "/archivio/",
+    "title": "Archivio locale | Epinoia Tools Community",
+    "description": "Ritrova e gestisci i lavori salvati nel browser. Nessun dato dell'archivio viene pubblicato.",
+    "public": false
+  },
+  {
+    "id": "privacy",
+    "page": "privacy",
+    "path": "/privacy/",
+    "title": "Privacy e funzionamento | Epinoia Tools Community",
+    "description": "Scopri come funzionano l'elaborazione locale, l'archivio e la gestione dei dati di Epinoia Tools Community.",
+    "public": false
+  }
+]

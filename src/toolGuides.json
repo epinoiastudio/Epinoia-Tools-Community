@@ -1,0 +1,100 @@
+{
+  "quote": {
+    "heading": "Come creare un preventivo professionale in PDF",
+    "intro": "Un preventivo chiaro permette al cliente di capire cosa riceverà, a quale prezzo e con quali condizioni. Scegli un modello, personalizza il documento con logo e colori e controlla il totale prima di esportarlo.",
+    "steps": [
+      "Inserisci i dati delle parti e il riferimento del lavoro.",
+      "Descrivi le singole voci, quantità e prezzi; verifica sconti e imposte applicabili.",
+      "Aggiungi condizioni di pagamento, tempi e validità. Controlla il PDF ed esportalo."
+    ],
+    "tip": "Per un lavoro da 300 € più una voce da 150 €, esplicitare entrambe le attività aiuta a evitare equivoci. Salva la bozza nell’archivio locale o esporta un JSON se vuoi riutilizzarla.",
+    "related": [
+      "price",
+      "proforma"
+    ]
+  },
+  "proforma": {
+    "heading": "Come preparare una fattura pro forma in PDF",
+    "intro": "Una pro forma riepiloga importi e condizioni prima dell’emissione della fattura vera e propria. È un documento non fiscale, non una fattura elettronica o un sostituto della fattura.",
+    "steps": [
+      "Parti da un documento vuoto o da un preventivo già preparato.",
+      "Controlla riferimenti, descrizioni delle attività, prezzi e condizioni di pagamento.",
+      "Personalizza il modello, verifica il PDF e scaricalo sul dispositivo."
+    ],
+    "tip": "Mantieni chiara la distinzione tra preventivo e pro forma. Controlla la tua situazione fiscale prima di utilizzare il documento: lo strumento non determina gli obblighi di fatturazione.",
+    "related": [
+      "quote",
+      "planner"
+    ]
+  },
+  "price": {
+    "heading": "Margine, ricarico e prezzo di vendita: come calcolarli",
+    "intro": "Margine e ricarico misurano entrambi il guadagno, ma rispetto a basi diverse. Il margine percentuale è il guadagno diviso per il prezzo di vendita; il ricarico percentuale è il guadagno diviso per il costo.",
+    "steps": [
+      "Inserisci i costi del lavoro o del prodotto, usando una base coerente per il calcolo.",
+      "Imposta il criterio di prezzo, margine, ricarico o tariffa oraria e confronta i risultati.",
+      "Trasferisci il prezzo scelto nel preventivo o nella pro forma e verifica le condizioni."
+    ],
+    "tip": "Esempio: costo 80 €, prezzo 100 €, guadagno 20 €. Il margine è 20%, mentre il ricarico è 25%. Sono calcoli sul prezzo e sui costi inseriti, non una stima dell’utile fiscale.",
+    "related": [
+      "quote",
+      "planner"
+    ]
+  },
+  "qr": {
+    "heading": "Come creare un QR Code statico per link e contatti",
+    "intro": "Un QR Code statico contiene il dato scelto direttamente nel codice. Puoi usarlo per una pagina web, un testo, un collegamento WhatsApp, un’email o una rete Wi-Fi, senza un servizio di reindirizzamento.",
+    "steps": [
+      "Scegli il tipo di contenuto e inserisci i dati necessari.",
+      "Personalizza lo stile con contrasto sufficiente e controlla la verifica di lettura locale.",
+      "Scarica PNG per l’uso digitale o SVG per ridimensionare la grafica senza perdere nitidezza."
+    ],
+    "tip": "Prova la scansione con il telefono prima di stampare il codice. Se cambi la destinazione, rigenera il QR. Non condividere codici Wi-Fi con chi non deve conoscere la password.",
+    "related": [
+      "brand",
+      "images"
+    ]
+  },
+  "images": {
+    "heading": "Come comprimere, convertire e ridimensionare immagini online",
+    "intro": "Ottimizza le immagini prima di inserirle in un sito, inviarle o usarle in materiali grafici. La conversione e il ridimensionamento avvengono nel browser, senza caricare i file su un server.",
+    "steps": [
+      "Aggiungi le immagini che vuoi elaborare, anche in gruppo.",
+      "Scegli tra JPG, PNG e WebP e imposta dimensioni, qualità o peso obiettivo dove disponibile.",
+      "Controlla anteprima, risoluzione e peso ottenuti, poi scarica i risultati."
+    ],
+    "tip": "Riduci prima le dimensioni in pixel quando non ti serve una risoluzione elevata. Un peso obiettivo è indicativo: il risultato dipende dal contenuto, dal formato e dalle impostazioni. Conserva gli originali.",
+    "related": [
+      "brand",
+      "qr"
+    ]
+  },
+  "brand": {
+    "heading": "Come creare una palette colori e un brand kit",
+    "intro": "Un’identità visiva coerente aiuta a mantenere riconoscibili documenti, grafiche e pagine web. Definisci colori e font, verifica il contrasto e raccogli le scelte in un kit riutilizzabile.",
+    "steps": [
+      "Crea o modifica la palette e individua colori principali, secondari e di sfondo.",
+      "Abbina i font, controlla il contrasto e valuta l’anteprima del marchio.",
+      "Esporta il kit PDF, le variabili CSS e le icone PNG secondo le opzioni dello strumento."
+    ],
+    "tip": "Controlla sia il testo chiaro su sfondo scuro sia quello scuro su sfondo chiaro. Riutilizza la stessa identità nei documenti, senza sacrificare leggibilità e gerarchia.",
+    "related": [
+      "images",
+      "quote"
+    ]
+  },
+  "planner": {
+    "heading": "Come organizzare un progetto con scadenze, budget e incassi",
+    "intro": "Un piano di lavoro rende visibili le attività, le scadenze e gli importi concordati. È utile a freelance e piccole attività che vogliono seguire l’avanzamento di un progetto senza un gestionale complesso.",
+    "steps": [
+      "Definisci le fasi e assegna a ciascuna una scadenza e uno stato.",
+      "Inserisci il budget e registra gli incassi, anche parziali, per controllare quanto rimane.",
+      "Verifica il riepilogo, salva localmente il piano ed esportalo in PDF o JSON."
+    ],
+    "tip": "Per un progetto da 600 €, suddividere le attività in preparazione, realizzazione e consegna aiuta a controllare gli avanzamenti. Il piano non sostituisce la contabilità.",
+    "related": [
+      "price",
+      "quote"
+    ]
+  }
+}

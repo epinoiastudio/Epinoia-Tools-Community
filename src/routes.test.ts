@@ -1,0 +1,2 @@
+import {describe,it,expect} from 'vitest';import {allRoutes,routeFromPath,routeFor,toolPath} from './routes';
+describe('Indirizzi strumenti',()=>{it('riconosce tutti gli strumenti, incluso pro forma',()=>{for(const r of allRoutes){expect(routeFromPath(r.path)?.id).toBe(r.id);expect(routeFor(r.page,r.kind).path).toBe(r.path)}expect(routeFromPath('/strumenti/pro-forma')?.kind).toBe('proforma');expect(toolPath('qr')).toBe('/strumenti/qr-code/');expect(routeFromPath('/sconosciuto/')).toBeUndefined()})});
