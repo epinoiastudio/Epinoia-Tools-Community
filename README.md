@@ -1,8 +1,19 @@
 # Epinoia Tools Community
 
-A browser-based, local-first toolbox for freelancers and small businesses. This community edition is derived from Epinoia Tools v3.1.1. It is independent of the hosted commercial site and requires no account, backend or API key.
+**Seven free, open-source browser tools for freelancers and small businesses.**
 
-**Try the free live demo:** https://epinoia-tools-community.pages.dev/
+Create quotes, calculate prices, generate QR codes, edit images, build brand kits, plan projects and organise your work locally — without creating an account or configuring a backend.
+
+[**Try the live demo (English)**](https://epinoia-tools-community.pages.dev/en/) · [Italiano](https://epinoia-tools-community.pages.dev/) · [Report a bug or suggest an improvement](https://github.com/epinoiastudio/Epinoia-Tools-Community/issues) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+
+## Why Community?
+
+- **Local-first:** work content is processed in your browser, with explicit saving and export.
+- **No account or API key:** open the demo and start using the tools.
+- **Open source:** inspect the code, contribute improvements or build your own instance.
+- **Bilingual:** English and Italian interface and locale-aware document exports.
+
+This independent community edition is derived from Epinoia Tools v3.1.1 and is separate from the hosted commercial site.
 
 ## What it includes
 
@@ -34,6 +45,8 @@ Open the local address printed by Vite. The development server is bound to loopb
 Work content is processed in the browser. Saving is explicit. IndexedDB, preferences, PDFs and exported JSON are not application-encrypted: do not treat them as a secure vault. Do not share real customer data in issues, screenshots or fixtures. A deployed site's operator may process technical request metadata. Quotes and pro forma documents are not tax invoices; confirm applicable requirements independently. Test actual PDFs, image outputs and QR scans before relying on them.
 
 ## Contributing and security
+
+Real-world feedback is welcome. Try a tool with sample data, report reproducible bugs or suggest an improvement in [GitHub Issues](https://github.com/epinoiastudio/Epinoia-Tools-Community/issues). Contributions to documentation, translations, accessibility and tests are welcome.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). Use synthetic data for all examples and tests. Security issues should not be disclosed in public issues before coordinated remediation.
 
