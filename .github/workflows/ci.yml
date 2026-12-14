@@ -2,7 +2,7 @@ name: Build and tests
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feature/ai-workspace-ui]
   pull_request:
 permissions:
   contents: read
