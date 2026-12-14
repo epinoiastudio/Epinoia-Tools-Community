@@ -1,0 +1,47 @@
+import {spawn} from 'node:child_process';
+import {mkdir,writeFile,mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const dir=await mkdtemp(join(tmpdir(),'epinoia-browser-'));
+const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit'});
+const chrome=spawn('google-chrome',['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=9222','--user-data-dir='+dir,'about:blank'],{stdio:'ignore'});
+let ws;
+async function until(fn,label){for(let i=0;i<60;i++){try{const v=await fn();if(v)return v}catch{}await sleep(250)}throw new Error('Timeout: '+label)}
+try{
+ await until(async()=> (await fetch('http://127.0.0.1:4173/')).ok,'server');
+ const target=await until(async()=> (await (await fetch('http://127.0.0.1:9222/json/list')).json()).find(x=>x.type==='page'),'Chrome');
+ ws=new WebSocket(target.webSocketDebuggerUrl);
+ await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true})});
+ let id=0;const pending=new Map(),errors=[];
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(new Error(m.error.message)):p.resolve(m.result)}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text)});
+ const c=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}))});
+ const evaluate=async expression=>{const r=await c('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw new Error(r.exceptionDetails.exception?.description??r.exceptionDetails.text);return r.result.value};
+ const click=async expression=>{const p=await evaluate('(()=>{const e='+expression+';if(!e||e.disabled)throw Error("Control unavailable");e.scrollIntoView({block:"center"});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');await c('Input.dispatchMouseEvent',{type:'mousePressed',x:p.x,y:p.y,button:'left',clickCount:1});await c('Input.dispatchMouseEvent',{type:'mouseReleased',x:p.x,y:p.y,button:'left',clickCount:1});await sleep(350)};
+ const btn=t=>'Array.from(document.querySelectorAll("button")).find(e=>e.textContent.trim()==='+JSON.stringify(t)+'&&e.getBoundingClientRect().width>0)';
+ const viewport=async(width,height,mobile=false)=>c('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
+ const navigate=async path=>{await c('Page.navigate',{url:'http://127.0.0.1:4173'+path});await until(()=>evaluate('document.querySelector(".ai-workspace")!==null'),'workspace rendered');await evaluate('document.fonts.ready.then(()=>true)');await sleep(700)};
+ const layout=async(label)=>{const x=await evaluate('({width:innerWidth,scroll:document.documentElement.scrollWidth,editor:!!document.querySelector(".ai-editor"),preview:!!document.querySelector(".ai-preview"),columns:getComputedStyle(document.querySelector(".ai-layout")).gridTemplateColumns,theme:document.documentElement.dataset.theme})');console.log(label,JSON.stringify(x));assert.ok(x.editor&&x.preview);assert.ok(x.scroll<=x.width+2,label+' horizontal overflow');return x};
+ const screenshot=async name=>{await evaluate('window.scrollTo(0,0)');await sleep(700);const m=await c('Page.getLayoutMetrics');const {width,height}=m.cssContentSize;const r=await c('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height,scale:1}});await writeFile('browser-preview/'+name+'.png',Buffer.from(r.data,'base64'))};
+ await mkdir('browser-preview',{recursive:true});await c('Page.enable');await c('Runtime.enable');
+ await viewport(1440,1080);await navigate('/strumenti/ai-workspace/?lang=it');
+ assert.equal(await evaluate('document.querySelectorAll(".ai-fields textarea").length'),4);
+ assert.equal(await evaluate('document.querySelector(".ai-preview .primary").disabled'),true);
+ console.log('Language:',await evaluate('document.documentElement.lang')); assert.equal(await evaluate('document.documentElement.lang'),'it');
+ await click(btn('Usa un esempio inventato'));
+ await until(()=>evaluate('document.querySelector(".ai-progress").getAttribute("aria-valuenow")==="4"'),'example progress');
+ assert.equal(await evaluate('document.querySelector(".ai-preview .primary").disabled'),false);
+ await click(btn('JSON'));assert.ok(await evaluate('Object.keys(JSON.parse(document.querySelector(".ai-context-preview").textContent)).length===4'));
+ await click(btn('Testo'));assert.ok(await evaluate('document.querySelector(".ai-context-preview").textContent.includes("Prossimi passi")'));
+ assert.equal((await layout('desktop dark')).theme,'dark');await screenshot('desktop-dark');
+ await click('document.querySelector(".archive-save button.secondary")');await until(()=>evaluate('document.querySelector(".archive-save [role=status]")?.textContent.includes("salvato")'),'archive save');
+ await click('Array.from(document.querySelectorAll(".nav-theme")).find(e=>e.getBoundingClientRect().width>0)');
+ await until(()=>evaluate('document.documentElement.dataset.theme==="light"'),'light theme');
+ await layout('desktop light');await screenshot('desktop-light');
+ await viewport(390,844,true);await sleep(700);await layout('mobile light');await screenshot('mobile-light');
+ await c('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ await navigate('/en/tools/ai-workspace/?lang=en');assert.equal(await evaluate('document.documentElement.lang'),'en');await layout('mobile English reduced motion');await screenshot('mobile-en');
+ assert.deepEqual(errors,[],'JavaScript exceptions');
+ console.log('PASS: Chrome desktop/mobile, both themes, IT/EN, sample, preview formats and IndexedDB save; screenshots captured.');
+}finally{ws?.close();chrome.kill();server.kill();await rm(dir,{recursive:true,force:true}).catch(()=>{})}
