@@ -1,0 +1,37 @@
+name: Feature or improvement
+description: Suggest an improvement based on a real workflow.
+title: "[Idea]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe a real need rather than a list of features. Please use synthetic examples and do not share customer information or confidential material.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Tell us about your workflow and why the existing tools are insufficient.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement
+      description: Explain what would help and how you would use it.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Current workaround or alternatives
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Project boundaries
+      options:
+        - label: I checked existing issues and have not included sensitive information.
+          required: true
+        - label: I understand that Community prioritises local processing and does not promise implementation or delivery dates.
+          required: true

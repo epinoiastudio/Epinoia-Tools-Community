@@ -4,7 +4,7 @@
 
 Create quotes, calculate prices, generate QR codes, edit images, build brand kits, plan projects and organise your work locally — without creating an account or configuring a backend.
 
-[**Try the live demo (English)**](https://epinoia-tools-community.pages.dev/en/) · [Italiano](https://epinoia-tools-community.pages.dev/) · [Report a bug or suggest an improvement](https://github.com/epinoiastudio/Epinoia-Tools-Community/issues) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+[**Try the live demo (English)**](https://epinoia-tools-community.pages.dev/en/) · [Italiano](https://epinoia-tools-community.pages.dev/) · [Report a bug or suggest an improvement](https://github.com/epinoiastudio/Epinoia-Tools-Community/issues) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 [![Epinoia Tools Community homepage in dark mode](docs/screenshots/homepage.webp)](https://epinoia-tools-community.pages.dev/en/)
 
@@ -70,7 +70,7 @@ Work content is processed in the browser. Saving is explicit. IndexedDB, prefere
 
 ## Contributing and security
 
-Real-world feedback is welcome. Try a tool with sample data, report reproducible bugs or suggest an improvement in [GitHub Issues](https://github.com/epinoiastudio/Epinoia-Tools-Community/issues). Contributions to documentation, translations, accessibility and tests are welcome.
+Real-world feedback is welcome. Try a tool with sample data, [report a bug or suggest an improvement](https://github.com/epinoiastudio/Epinoia-Tools-Community/issues/new/choose), and see the [roadmap](ROADMAP.md). Contributions to documentation, translations, accessibility and tests are welcome.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). Use synthetic data for all examples and tests. Security issues should not be disclosed in public issues before coordinated remediation.
 
