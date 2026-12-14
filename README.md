@@ -6,6 +6,10 @@ Create quotes, calculate prices, generate QR codes, edit images, build brand kit
 
 [**Try the live demo (English)**](https://epinoia-tools-community.pages.dev/en/) · [Italiano](https://epinoia-tools-community.pages.dev/) · [Report a bug or suggest an improvement](https://github.com/epinoiastudio/Epinoia-Tools-Community/issues) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
+[![Epinoia Tools Community homepage in dark mode](docs/screenshots/homepage.webp)](https://epinoia-tools-community.pages.dev/en/)
+
+*Actual screenshot of the Community edition. Open the live demo to try all seven tools.*
+
 ## Why Community?
 
 - **Local-first:** work content is processed in your browser, with explicit saving and export.
@@ -34,6 +38,18 @@ This independent community edition is derived from Epinoia Tools v3.4.1 and is s
 - Local archive using IndexedDB, with explicit saving and import/export.
 
 The interface is available in English and Italian. Language is selected automatically from browser preferences, and can be changed manually. PDF labels and number/date formatting follow the selected language. The project is intended to be useful and maintainable as open source, with no paid service required for development.
+
+## Interface previews
+
+The screenshots below show the published Community interface in dark mode, with no customer data.
+
+| Pro forma invoice editor and live preview | Brand Studio and contrast checks |
+| --- | --- |
+| ![Pro forma invoice editor with an empty document preview](docs/screenshots/pro-forma.webp) | ![Brand Studio with brand settings, live preview and readability checks](docs/screenshots/brand-studio.webp) |
+
+**Explore all seven tools from the navigation menu.**
+
+![The Community navigation menu groups seven tools into documents, business, and design and web](docs/screenshots/tool-navigation.webp)
 
 ## Development
 
