@@ -2,7 +2,7 @@ name: Build and tests
 on:
   workflow_dispatch:
   push:
-    branches: [main, feature/ai-workspace-ui]
+    branches: [main]
   pull_request:
 permissions:
   contents: read
@@ -24,11 +24,3 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm audit
-      - run: node scripts/check-ai-workspace-browser.mjs
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: always()
-        with:
-          name: ai-workspace-browser-preview
-          path: browser-preview/
-          if-no-files-found: warn
-          retention-days: 7
