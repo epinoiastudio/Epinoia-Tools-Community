@@ -4,7 +4,7 @@
     "page": "home",
     "path": "/",
     "title": "Epinoia Tools Community",
-    "description": "Sette strumenti gratuiti per documenti, business, design e web. Lavora direttamente nel browser, senza registrazione.",
+    "description": "Otto strumenti gratuiti per documenti, business, design e contesto IA. Lavora nel browser, senza registrazione.",
     "public": true
   },
   {
@@ -63,6 +63,14 @@
     "path": "/strumenti/project-planner/",
     "title": "Planner progetti gratuito: scadenze e budget | Epinoia Tools Community",
     "description": "Organizza i progetti, le scadenze, il budget e i pagamenti anche parziali. Esporta il piano di lavoro in PDF e JSON.",
+    "public": true
+  },
+  {
+    "id": "ai",
+    "page": "ai",
+    "path": "/strumenti/ai-workspace/",
+    "title": "AI Workspace: memoria progetti per IA | Epinoia Tools Community",
+    "description": "Organizza obiettivi, istruzioni, avanzamento e prossime attività. Controlla, copia ed esporta il contesto in locale. I collegamenti automatici alle IA non sono attivi.",
     "public": true
   },
   {

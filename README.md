@@ -19,6 +19,10 @@ Create quotes, calculate prices, generate QR codes, edit images, build brand kit
 
 This independent community edition is derived from Epinoia Tools v3.4.1 and is separate from the hosted commercial site.
 
+## Development preview: AI Workspace
+
+This branch adds an eighth tool to the existing interface: a local project-context editor with manual transfer, explicit archive saving and JSON export. Automatic AI connections are not active. The published demo and screenshots below still show the seven-tool stable release. No backend, account or API key is required.
+
 ## What's new in 3.4.1-community.1
 
 - Redesigned catalogue with original illustrations and a pausable animated tool stack.

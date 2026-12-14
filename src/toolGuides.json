@@ -96,5 +96,19 @@
       "price",
       "quote"
     ]
+  },
+  "ai": {
+    "heading": "Come trasferire il contesto di un progetto tra IA",
+    "intro": "AI Workspace raccoglie in un unico posto obiettivi, istruzioni, progressi e prossime attività. Puoi preparare un contesto ordinato, verificare cosa contiene e trasferirlo manualmente in una nuova conversazione.",
+    "steps": [
+      "Compila i quattro campi con informazioni non riservate, oppure prova l’esempio inventato.",
+      "Controlla l’anteprima e salva esplicitamente il progetto nell’archivio locale.",
+      "Copia il testo in una chat oppure esporta il file JSON per riutilizzarlo in seguito."
+    ],
+    "tip": "Non includere password, chiavi API, dati personali o documenti riservati. L’archivio locale non è cifrato dall’applicazione e i collegamenti automatici non sono ancora attivi.",
+    "related": [
+      "planner",
+      "brand"
+    ]
   }
 }

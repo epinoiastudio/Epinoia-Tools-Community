@@ -2,7 +2,7 @@ import routes from './routes.json';
 import enRoutes from './routes.en.json';
 import {locale,type Locale} from './locale';
 import type {DocumentKind} from './model';
-export type Page='home'|'editor'|'drafts'|'privacy'|'price'|'qr'|'images'|'brand'|'planner';
+export type Page='home'|'editor'|'drafts'|'privacy'|'price'|'qr'|'images'|'brand'|'planner'|'ai';
 export type Route={id:string;page:Page;kind?:DocumentKind;path:string;title:string;description:string;public:boolean;locale?:Locale};
 export const allRoutes=routes as Route[];
 export const englishRoutes=enRoutes as Route[];

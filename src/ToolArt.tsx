@@ -71,6 +71,17 @@ export function ToolArt({kind}:{kind:ToolId}){
         <path d="M110 144 151 85l24 59Z" fill="#eee7ff" opacity=".42"/>
       </g></g>
     </g>}
+    {kind==='ai'&&<g>
+      <path d="M66 100h208" stroke="var(--wire)" strokeWidth="1.5" strokeDasharray="4 5"/>
+      <g transform="translate(48 77)"><rect width="47" height="46" rx="12" {...sheet}/><path d="M11 13h25v16H22l-7 6v-6h-4z" stroke={rim} strokeWidth="2" strokeLinejoin="round"/><path d="M17 19h13m-13 5h8" stroke={rim} strokeWidth="2" strokeLinecap="round"/></g>
+      <g transform="translate(245 77)"><rect width="47" height="46" rx="12" {...sheet}/><path d="M23.5 9v28M9.5 23h28m-24-10 20 20m0-20-20 20" stroke={rim} strokeWidth="2" strokeLinecap="round"/></g>
+      <g className="back-sheet"><rect x="112" y="46" width="116" height="112" rx="15" {...sheet} transform="rotate(-12 170 100)"/></g>
+      <g className="art-move"><rect x="112" y="40" width="116" height="120" rx="15" {...sheet}/><path d="M112 70h116" stroke={rim} opacity=".7"/>
+        {[128,138,148].map(x=><circle key={x} cx={x} cy="55" r="2.6" fill={rim}/>)}
+        {[0,1,2,3].map(n=><g key={n}><rect x="125" y={80+n*16} width="12" height="8" rx="3" fill={ink}/><rect x="144" y={80+n*16} width={n===2?54:69} height="8" rx="4" fill={ink} opacity={.88-n*.12}/></g>)}
+      </g>
+      <g className="doc-stamp"><circle cx="221" cy="147" r="16" {...sheet}/><path d="m214 147 5 5 10-11" stroke={ink} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></g>
+    </g>}
     {kind==='qr'&&<g>
       <rect x="106" y="36" width="128" height="128" rx="12" {...sheet}/>
       <g stroke="var(--action)" strokeWidth="6">

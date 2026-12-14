@@ -153,6 +153,8 @@
     --offset:calc(-1.6s + .52s * var(--order));
   }
   .art-planner .art-move {--rest:translateX(-84px);--pose:translateX(32px);--offset:-.24s}
+  .art-ai .art-move {--rest:translateY(3px) rotate(-2deg);--pose:translateY(-7px) rotate(3deg);--offset:-.4s}
+  .art-ai .doc-stamp {--pose:translate(3px,-4px) scale(1.09);--offset:-1.6s}
   .art-qr .art-move {--rest:translateY(-46px);--pose:translateY(46px);--offset:-1s;--period:2.1s}
   .art-images .art-move {--pose:translate(12px,4px) rotate(4deg)}
   .art-images .sun {--pose:translate(-9px,-9px);--order:2;--offset:-.65s}

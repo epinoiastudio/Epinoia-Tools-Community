@@ -96,5 +96,19 @@
       "price",
       "quote"
     ]
+  },
+  "ai": {
+    "heading": "How to transfer project context between AI assistants",
+    "intro": "AI Workspace brings together objectives, instructions, progress and next steps in one place. Prepare a clear project context, review its contents and transfer it manually to a new conversation.",
+    "steps": [
+      "Fill in the four fields with non-confidential information, or try the synthetic example.",
+      "Review the preview and explicitly save the project to the local archive.",
+      "Copy the text into a chat or export the JSON file to reuse later."
+    ],
+    "tip": "Do not include passwords, API keys, personal information or confidential documents. Local storage is not encrypted by the app, and automatic connections are not yet active.",
+    "related": [
+      "planner",
+      "brand"
+    ]
   }
 }

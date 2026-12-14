@@ -4,7 +4,7 @@
     "page": "home",
     "path": "/en/",
     "title": "Epinoia Tools Community",
-    "description": "Seven free tools for documents, business, design and the web. Work directly in your browser, without an account.",
+    "description": "Eight free tools for documents, business, design and AI project context. Work in your browser without an account.",
     "public": true,
     "locale": "en"
   },
@@ -70,6 +70,15 @@
     "path": "/en/tools/project-planner/",
     "title": "Free project planner: deadlines and budgets | Epinoia Tools Community",
     "description": "Organise projects, deadlines, budgets and partial payments. Export your work plan as PDF and JSON.",
+    "public": true,
+    "locale": "en"
+  },
+  {
+    "id": "ai",
+    "page": "ai",
+    "path": "/en/tools/ai-workspace/",
+    "title": "AI Workspace: local project memory | Epinoia Tools Community",
+    "description": "Organise goals, instructions, progress and next steps. Review, copy and export project context locally. Automatic AI connections are not active.",
     "public": true,
     "locale": "en"
   },
