@@ -27,3 +27,5 @@ describe('Language selection and document formatting',()=>{
   expect(localDateLabel('2026-12-13','en')).toBe('13 Dec 2026');
  });
 });
+
+describe('English demo and copy polish',()=>{it('localises demo project name and uses British spelling',()=>{expect(tr('Progetto Aurora','en')).toBe('Aurora Project');expect(tr('Aggiungi ai preferiti','en')).toBe('Add to favourites');expect(tr('Progetto Aurora','it')).toBe('Progetto Aurora');});});

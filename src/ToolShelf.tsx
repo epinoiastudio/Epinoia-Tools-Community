@@ -1,19 +1,22 @@
-import {useState, type MouseEvent, type RefObject} from 'react';
-import {ArrowRight, ArrowUpRight, Calculator, CalendarDays, FileText,
+import {readShortcuts,saveShortcuts,type Shortcuts} from './shortcuts';
+import {useLayoutEffect,useRef,useState, type MouseEvent, type RefObject} from 'react';
+import {Star,History,X,ArrowDown, ArrowUpRight, Calculator, CalendarDays, FileText,
   FolderOpen, Image as ImageIcon, Palette, QrCode, ReceiptText} from 'lucide-react';
-import {ToolsWeave} from './ToolsWeave';
+import {useDecorativeMotion} from './motion';
+import {ToolsStack} from './ToolsWeave';
+import {ToolArt} from './ToolArt';
 import {toolPath,routeFor} from './routes';
 
 export const catalogData = [
-  {name:'Documenti', items:[
+  {name:'Documenti',summary:'Dalla prima offerta alla richiesta di pagamento.', items:[
     {id:'quote',icon:FileText,title:'Preventivi',desc:'Offerte in PDF con il tuo logo.'},
     {id:'proforma',icon:ReceiptText,title:'Fattura pro forma',desc:'Documento non fiscale in PDF.'}
   ]},
-  {name:'Business', items:[
+  {name:'Business',summary:'Calcola i prezzi e tieni sotto controllo le scadenze.', items:[
     {id:'price',icon:Calculator,title:'Prezzi e margini',desc:'Costi, ricarichi e guadagno.'},
     {id:'planner',icon:CalendarDays,title:'Project Planner',desc:'Fasi, scadenze e pagamenti.'}
   ]},
-  {name:'Design e web', items:[
+  {name:'Design e web',summary:'Prepara i materiali da condividere con i clienti.', items:[
     {id:'qr',icon:QrCode,title:'Generatore QR Code',desc:'Codici verificati in PNG o SVG.'},
     {id:'images',icon:ImageIcon,title:'Studio immagini',desc:'Ritaglio, compressione e conversione.'},
     {id:'brand',icon:Palette,title:'Brand Studio',desc:'Logo, palette e tipografia in un kit.'}
@@ -22,7 +25,8 @@ export const catalogData = [
 type Tool = typeof catalogData[number]['items'][number];
 export type ToolId = Tool['id'];
 export const tools = catalogData.flatMap<Tool>(group=>group.items);
-type OpenTool = (id:ToolId)=>void;
+
+
 
 function follow(e:MouseEvent<HTMLAnchorElement>, open:()=>void){
   if(e.button!==0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey)return;
@@ -31,47 +35,134 @@ function follow(e:MouseEvent<HTMLAnchorElement>, open:()=>void){
 }
 
 type HomeProps = {
-  onOpen:OpenTool;
-  onDemo:(kind:'quote'|'proforma')=>void;
+  initialCategory?:string;
+  onOpen:(id:ToolId,category:string)=>void;
   go:(page:'drafts')=>void;
   heading:RefObject<HTMLHeadingElement|null>;
 };
-export function ToolShelf({onOpen,onDemo,go,heading}:HomeProps){
-  const [category,setCategory]=useState('Tutti');
-  const selected=catalogData.find(group=>group.name===category);
-  const items=selected?.items??tools;
+export function ToolShelf({initialCategory,onOpen,go,heading}:HomeProps){
+  const [category,setCategory]=useState(initialCategory??'Tutti');
+  const [shortcuts,setShortcuts]=useState(readShortcuts);
+  const [temporary,setTemporary]=useState(false);
+  function update(next:Shortcuts){
+    setTemporary(!saveShortcuts(next));
+    setShortcuts(next);
+  }
+  function favorite(id:ToolId){
+    const pins=shortcuts.favorites;
+    update({...shortcuts,favorites:pins.includes(id)?pins.filter(key=>key!==id):[...pins,id]});
+  }
+  function links(list:ToolId[]){
+    return list.map(id=>{
+      const tool=tools.find(t=>t.id===id)!;
+      return <a href={toolPath(id)} key={id} onClick={e=>follow(e,()=>onOpen(id,category))}>{tool.title}</a>;
+    });
+  }
+  const shelf=useRef<HTMLElement>(null);
+  const {paused}=useDecorativeMotion();
+  const reveal=useRef<'scroll'|'filter'|'skip'>(initialCategory?'skip':'scroll');
+  const fromLine=useRef<DOMRect|null>(null);
+  const underline=useRef<HTMLElement>(null);
+  function filter(name:string,event:MouseEvent<HTMLButtonElement>){
+    if(category===name)return;
+    reveal.current=event.detail&&!paused?'filter':'skip';
+    fromLine.current=reveal.current==='filter'?underline.current?.getBoundingClientRect()??null:null;
+    setCategory(name);
+  }
+  useLayoutEffect(()=>{
+    const root=shelf.current;
+    if(paused)reveal.current='skip';
+    if(!root||reveal.current==='skip'||!Element.prototype.animate)return;
+    const line=underline.current,from=fromLine.current;
+    if(line&&from){
+      const to=line.getBoundingClientRect();
+      if(to.width)line.animate([
+        {transform:'translateX('+(from.x-to.x)+'px) scaleX('+from.width/to.width+')'},
+        {transform:'none'}
+      ],{duration:270,easing:'cubic-bezier(.22,.74,.15,1)'});
+      fromLine.current=null;
+    }
+    const duration=reveal.current==='filter'?290:420;
+    const animations=new Set<Animation>();
+    const observer=new IntersectionObserver(entries=>{
+      let stagger=0;
+      for(const entry of entries){
+        if(!entry.isIntersecting)continue;
+        observer.unobserve(entry.target);
+        if(entry.target.matches(':focus-within')||entry.boundingClientRect.top<0)continue;
+        const motion=entry.target.animate([
+          {opacity:.25,transform:'translateY(12px)'},
+          {opacity:1,transform:'none'}
+        ],{duration,delay:Math.min(3,stagger++)*42,easing:'cubic-bezier(.22,.74,.15,1)',fill:'backwards'});
+        animations.add(motion);
+        motion.onfinish=()=>animations.delete(motion);
+      }
+    },{rootMargin:'0px 0px 32px'});
+    root.querySelectorAll('.group-copy,li').forEach(el=>observer.observe(el));
+    return ()=>{observer.disconnect();animations.forEach(animation=>animation.cancel())};
+  },[category,paused]);
+  const groups=catalogData.filter(group=>category==='Tutti'||group.name===category);
+  const archiveLink=<a className="archive-link" href={routeFor('drafts').path} onClick={e=>follow(e,()=>go('drafts'))}>
+    <FolderOpen size={19} strokeWidth={1.7}/> Apri archivio
+  </a>;
+  function explore(){
+    const area=document.getElementById('catalog');
+    area?.focus({preventScroll:true});
+    area?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }
   return <div className="tools-desk">
     <section className="tools-intro">
       <div className="intro-type"><span className="eyebrow">EDIZIONE COMMUNITY</span>
-        <h1 ref={heading} tabIndex={-1}>Epinoia <em>Tools.</em></h1>
-        <p>Sette strumenti gratuiti per i tuoi progetti.<br/>Tutto nel browser, senza account.</p>
-        <a className="open-archive" href={routeFor("drafts").path} onClick={e=>follow(e,()=>go('drafts'))}>
-          <FolderOpen size={19} strokeWidth={1.7}/> Apri archivio <ArrowUpRight size={17}/>
-        </a>
+        <h1 ref={heading} tabIndex={-1}>Strumenti per <em>chi crea.</em></h1>
+        <p>Prepara preventivi, pianifica il lavoro e crea il tuo kit grafico. Sette strumenti gratuiti, senza account.</p>
+        <div className="intro-actions">
+          <button type="button" className="explore" onClick={explore}>Esplora gli strumenti <ArrowDown size={18}/></button>
+          {archiveLink}
+        </div>
       </div>
-      <ToolsWeave/>
+      <ToolsStack/>
     </section>
-    <section id="catalog" className="tool-shelf" aria-labelledby="shelf-title">
-      <h2 className="sr-only" id="shelf-title">Strumenti</h2>
-      <div className="shelf-filters" role="group" aria-label="Categoria strumenti">
-        {['Tutti',...catalogData.map(group=>group.name)].map(name=>
-          <button type="button" key={name} aria-pressed={category===name} onClick={()=>setCategory(name)}>
-            {name}{name==='Tutti'&&<sup aria-hidden="true">{tools.length}</sup>}
-          </button>)}
+    <section ref={shelf} id="catalog" className="tool-shelf" tabIndex={-1} aria-labelledby="shelf-title">
+      <div className="shelf-head">
+        <h2 id="shelf-title">Strumenti</h2>
+        <div className="shelf-filters" role="group" aria-label="Categoria strumenti">
+          {['Tutti',...catalogData.map(group=>group.name)].map(name=>
+            <button type="button" key={name} aria-pressed={category===name} onClick={e=>filter(name,e)}>
+              {category===name&&<i ref={underline} aria-hidden="true"/>}
+              {name}{name==='Tutti'&&<sup aria-hidden="true">{tools.length}</sup>}
+            </button>)}
+        </div>
       </div>
-      <span className="sr-only" role="status">{items.length} strumenti</span>
-      <ul className="tool-list" key={category}>
-        {items.map(t=>
-          <li className="tool-line" key={t.id}>
-            <a href={toolPath(t.id)} onClick={e=>follow(e,()=>onOpen(t.id))}>
-              <t.icon className="line-icon" size={27} strokeWidth={1.6} aria-hidden="true"/>
-              <span><strong>{t.title}</strong><small>{t.desc}</small></span>
-              <ArrowRight className="line-arrow" size={22} strokeWidth={1.6} aria-hidden="true"/>
-            </a>
-            {(t.id==='quote'||t.id==='proforma')&&
-              <button type="button" className="line-demo" onClick={()=>onDemo(t.id==='quote'?'quote':'proforma')} aria-label={'Prova la demo di '+t.title}>Demo</button>}
-          </li>)}
-      </ul>
+      {(shortcuts.favorites.length>0||shortcuts.recent.length>0)&&<nav className="shortcut-strip" aria-label="Accesso rapido">
+        {shortcuts.favorites.length>0&&<div><b><Star size={16}/> Preferiti</b>{links(shortcuts.favorites)}</div>}
+        {shortcuts.recent.length>0&&<div><b><History size={16}/> Recenti</b>{links(shortcuts.recent)}
+          <button type="button" onClick={()=>update({...shortcuts,recent:[]})} aria-label="Svuota recenti" title="Svuota recenti"><X size={15}/></button>
+        </div>}
+      </nav>}
+      {temporary&&<p role="status">Il browser non consente di salvare le preferenze.</p>}
+      <span className="sr-only" role="status">{groups.reduce((n,g)=>n+g.items.length,0)} strumenti disponibili</span>
+      {groups.map(group=>
+        <section className="shelf-group" key={group.name}>
+          <div className="group-copy"><h3>{group.name}</h3><p>{group.summary}</p></div>
+          <ul className="tool-list">
+            {group.items.map(t=><li key={t.id}>
+              <a id={'entry-'+t.id} className="tool-entry" href={toolPath(t.id)} onClick={e=>follow(e,()=>onOpen(t.id,category))}>
+                <span className="tool-visual"><ToolArt kind={t.id}/></span>
+                <span className="entry-copy"><strong>{t.title}</strong><small>{t.desc}</small></span>
+                <ArrowUpRight className="entry-arrow" size={23} strokeWidth={1.7} aria-hidden="true"/>
+              </a>
+              <button type="button" aria-pressed={shortcuts.favorites.includes(t.id)}
+                className="favorite-tool" aria-label={'Preferiti · '+t.title}
+                title={shortcuts.favorites.includes(t.id)?'Rimuovi dai preferiti':'Aggiungi ai preferiti'} onClick={()=>favorite(t.id)}>
+                <Star size={18} strokeWidth={1.7} fill={shortcuts.favorites.includes(t.id)?'currentColor':'none'}/>
+              </button>
+            </li>)}
+          </ul>
+        </section>)}
+    </section>
+    <section className="archive-band">
+      <div><h2>I tuoi lavori</h2><p>Ritrova le bozze e i progetti che hai salvato in questo browser.</p></div>
+      {archiveLink}
     </section>
   </div>;
 }
