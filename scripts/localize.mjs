@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 const dictionary=JSON.parse(readFileSync(new URL('../src/strings.en.json',import.meta.url),'utf8'));
 // Only application copy is eligible. No DOM rewriting, runtime translation service,
 // user-provided strings, imported documents, identifiers, routes or storage keys.
-const files=new Set(['App.tsx','ArchivePage.tsx','ArchiveSave.tsx','DesignEditor.tsx','ImageTool.tsx','QuotePdf.tsx','ToolHeader.tsx','ToolShelf.tsx','Tools.tsx','ToolsWeave.tsx','WorkspacePdf.tsx','WorkspaceTools.tsx','archiveModel.ts','design.ts','imageModel.ts','model.ts','storage.ts','toolModel.ts','workspaceModel.ts']);
+const files=new Set(['App.tsx','DocumentPreview.tsx','ProfileControl.tsx','ProfileDialog.tsx','PrivacyPage.tsx','ToolGuide.tsx','ArchivePage.tsx','ArchiveSave.tsx','DesignEditor.tsx','ImageTool.tsx','QuotePdf.tsx','ToolHeader.tsx','ToolShelf.tsx','Tools.tsx','ToolsWeave.tsx','WorkspacePdf.tsx','WorkspaceTools.tsx','archiveModel.ts','design.ts','imageModel.ts','model.ts','storage.ts','toolModel.ts','workspaceModel.ts']);
 const attributes=new Set(['aria-label','title','alt','placeholder','label','desc','defaultName','hint']);
 const has=(map,key)=>Object.prototype.hasOwnProperty.call(map,key);
 const call=key=>'__localize('+JSON.stringify(key)+')';
@@ -55,7 +55,7 @@ export function localizePlugin(){
 
 // Audit every visible static JSX text node and literal UI attribute. Keep a small,
 // explicit allowlist for language-neutral text (names, technical units and symbols).
-const neutral=new Set(['Community','community','Epinoia Tools Community','Epinoia Tools Community home','v3.1.1-community.1','ἐπίνοια','Epinoia','epinoia','Tools','Tools.','tools','Studio','Brand Studio','Project Planner','Business','Home','Editor','Demo','PDF','JSON','PNG','JPG','SVG','WebP','Wi-Fi','Email','WhatsApp','WPA','WEP','WPA / WPA2','S','M','L','Aa','Aa Bb Cc 0123456789','A4','· A4','BRAND / PREVIEW','Social 4:5','Timeline','PNG:','px','px ·','/h','epinoia-qr','English','Italiano','Epinoia Tools home','IT','EN','×']);
+const neutral=new Set(['Community','community','Epinoia Tools Community','Epinoia Tools Community home','v3.4.1-community.1','ἐπίνοια','Epinoia','epinoia','Tools','Tools.','tools','Studio','Brand Studio','Project Planner','Business','Home','Editor','Demo','PDF','JSON','PNG','JPG','SVG','WebP','Wi-Fi','Email','WhatsApp','WPA','WEP','WPA / WPA2','S','M','L','Aa','Aa Bb Cc 0123456789','A4','· A4','BRAND / PREVIEW','Social 4:5','Timeline','PNG:','px','px ·','/h','epinoia-qr','English','Italiano','Epinoia Tools home','IT','EN','×']);
 export function untranslatedStaticCopy(code,filename){
  const ast=ts.createSourceFile(filename,code,ts.ScriptTarget.Latest,true,filename.endsWith('.tsx')?ts.ScriptKind.TSX:ts.ScriptKind.TS);
  const missing=new Set();

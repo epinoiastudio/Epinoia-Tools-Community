@@ -18,7 +18,7 @@
  --line:#29282f;--outline:#595763;--input:#070709;
  --glass:#000000e8;--shadow:none;
 }
-html.theme-swap,html.theme-swap *,html.theme-swap ::before,html.theme-swap ::after {transition:none!important}
+
 .app {font-family:var(--display)}
 .app :is(.brand,.tools-wordmark,.tools-home) {font-family:Manrope,sans-serif}
 .app :is(h1,h2,h3):where(:not(.paper *,.brand-preview *)) {font-weight:600;letter-spacing:-.043em}
@@ -38,38 +38,8 @@ html.theme-swap,html.theme-swap *,html.theme-swap ::before,html.theme-swap ::aft
 .app .dock-rail>button .nav-label {font-weight:550;letter-spacing:-.02em}
 .app .reading-progress {background:var(--accent)}
 .app .brand-dot {color:var(--accent)}
-/* Ametista. The approved artwork supplies the silhouette, including the lettering. */
-.studio-logo {
-  --art: url("/community.svg");
-  display:block;
-  position:relative;
-  aspect-ratio:420 / 132;
-  background:var(--art) center / contain no-repeat;
-}
-@supports (mask-image:linear-gradient(black,black)) or (-webkit-mask-image:linear-gradient(black,black)) {
-  .studio-logo {
-    --lamp:linear-gradient(141deg,#35169c,#865fff 26%,#a28bff 37%,#6738f3 51%,#3917bc 70%,#9468ff 94%);
-    --letters:#111018;
-    background:var(--letters);
-    -webkit-mask:var(--art) center / contain no-repeat;
-    mask:var(--art) center / contain no-repeat;
-  }
-  :root[data-theme=dark] .studio-logo {
-    --letters:#faf9ff;
-    --lamp:linear-gradient(141deg,#6b47ec 3%,#beabff 23%,#f0e9ff 37%,#aa88ff 51%,#673dff 70%,#baa3ff 89%,#eadfff);
-  }
-  .studio-logo::before,.studio-logo::after {
-    content:"";position:absolute;inset:0 auto 0 0;width:25%;background:var(--lamp);
-  }
-  .studio-logo::after {
-    inset:24% auto auto 7.3%;width:8.7%;height:25%;border-radius:50%;background:var(--letters);
-  }
-}
-
-.tools-glyph {
-  display:block;aspect-ratio:1;background:url('/community.svg') center / contain no-repeat;
-}
-:root[data-theme=dark] .tools-glyph {background-image:url('/community.svg')}
+/* Independent Community mark. */
+.tools-glyph {display:block;aspect-ratio:1;background:url('/community.svg') center / contain no-repeat;}
 .brand,.tools-footer-brand {
   --word:#111018;
   --tools-ink:linear-gradient(125deg,#7044e1,#4e24ca 57%,#381993);
@@ -113,115 +83,6 @@ html.theme-swap,html.theme-swap *,html.theme-swap ::before,html.theme-swap ::aft
 }
 @media(max-width:390px){.app .studio-header {padding:0 10px}.app .top {padding-inline:12px}}
 
-/* A tool index next to the Tools weave, both visible on arrival. */
-.app[data-page=home] .content-main {max-width:none;padding:0}
-.tools-desk {
- --row:clamp(82px,10svh,112px);
- display:grid;grid-template-columns:46% minmax(0,1fr);
- width:100%;padding-right:var(--gutter);
-}
-.tools-intro {
- position:relative;display:flex;flex-direction:column;justify-content:center;isolation:isolate;
- overflow:clip;padding:clamp(42px,6svh,86px) 0 28px;
-}
-.intro-type {padding:0 12px 0 var(--gutter)}
-.app .intro-type h1 {
- font-size:clamp(74px,min(8.65vw,14svh),154px);font-weight:550;letter-spacing:-.037em;
- line-height:.97;margin:0;
-}
-.intro-type em,.identity-copy em {font-style:normal;color:var(--action);font-weight:650}
-.intro-type em {display:block}
-.intro-type p {
- margin:clamp(19px,2.7svh,34px) 0 0;color:var(--muted);
- font-size:clamp(16px,1.34vw,23px);font-weight:430;line-height:1.48;letter-spacing:-.015em;
-}
-.open-archive {
- display:inline-flex;align-items:center;gap:10px;min-height:46px;margin-top:clamp(22px,3.2svh,38px);
- background:var(--text);color:var(--bg);border-radius:100px;padding:0 20px;
- font-size:15px;letter-spacing:-.015em;font-weight:650;text-decoration:none;
-}
-.open-archive svg:last-child {margin-left:10px}
-.open-archive:hover {background:var(--action)}
-.tools-weave {
- width:min(94%,690px,76svh);aspect-ratio:600/320;pointer-events:none;
- margin:clamp(7px,1.5svh,22px) 0 0 max(0px,calc(var(--gutter) - 3.2vw));
-}
-.tools-weave canvas {display:block;width:100%;height:100%}
-.weave-toggle {position:absolute;bottom:22px;right:2vw}
-.weave-toggle,.identity-close {
- width:44px;height:44px;display:grid;place-items:center;background:var(--bg);color:var(--text);
- border:1px solid var(--outline);border-radius:50%;padding:0;
-}
-.weave-toggle:hover,.identity-close:hover {color:var(--action);border-color:var(--accent);background:var(--soft)}
-.tool-shelf {
- align-self:start;padding:clamp(28px,4.2svh,60px) 0 clamp(44px,6svh,80px) 3vw;
- min-height:calc(var(--row) * 7 + 125px);min-width:0;
-}
-.shelf-filters {display:flex;gap:clamp(18px,2.25vw,40px);align-items:center;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.shelf-filters button {
- padding:0 0 12px;background:none;color:var(--muted);border:0;min-height:48px;
- font-size:clamp(15px,1.12vw,19px);font-weight:550;letter-spacing:-.018em;position:relative;
-}
-.shelf-filters sup {font-size:.72em;line-height:0;margin-left:4px;color:var(--accent)}
-.shelf-filters button:after {content:"";position:absolute;bottom:-1px;inset-inline:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
-.shelf-filters button[aria-pressed=true]:after {transform:scaleX(1)}
-.shelf-filters button[aria-pressed=true],.shelf-filters button:hover {color:var(--text)}
-.tool-list {list-style:none;padding:0;margin:0}
-.tool-line {position:relative;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
-.tool-line a {
- display:flex;align-items:center;gap:clamp(16px,1.55vw,28px);
- min-height:var(--row);width:100%;padding:12px 0;text-decoration:none;color:var(--text);
-}
-.tool-line a>span {display:grid;gap:4px}
-.tool-line strong {font-weight:560;font-size:clamp(21px,1.69vw,32px);line-height:1.13;letter-spacing:-.038em}
-.tool-line small {font-size:clamp(14px,1.02vw,17px);line-height:1.3;color:var(--muted);letter-spacing:-.012em}
-.line-icon {color:var(--accent)}
-.line-arrow {margin-left:auto;color:var(--muted)}
-.tool-line:has(button) a>span {padding-right:64px}
-.line-demo {
- position:absolute;right:50px;min-height:44px;padding:0 7px;border:0;background:var(--bg);
- color:var(--action);font-size:14px;font-weight:550;
-}
-.line-demo:hover {text-decoration:underline;text-underline-offset:4px}
-.tool-line a:is(:hover,:focus-visible) :is(strong,.line-arrow) {color:var(--action)}
-@media(max-width:1050px) and (min-width:761px) {
- .tools-desk {--row:clamp(70px,9.7svh,81px);grid-template-columns:43% minmax(0,1fr);padding-right:4vw}
- .intro-type p {max-width:31ch}
- .tool-shelf {padding-left:2vw}
- .tool-line:has(button) a>span {padding-right:55px}
- .line-demo {right:34px}
- .shelf-filters {gap:2vw}
- .shelf-filters button {font-size:14px}
-}
-@media(max-width:760px) {
- .tools-desk {display:block;padding:0;--row:80px}
- .tools-intro {padding:32px 0 0}
- .intro-type {padding-inline:var(--gutter)}
- .app .intro-type h1 {font-size:clamp(40px,12.4vw,70px);letter-spacing:-.044em}
- .intro-type em {display:inline}
- .intro-type p {font-size:clamp(15px,3.9vw,18px);margin-top:13px}
- .open-archive {display:none}
- .tools-weave {width:clamp(216px,68vw,300px);margin:8px auto 0}
- .weave-toggle {right:var(--gutter);bottom:0}
- .tool-shelf {padding:22px var(--gutter) 42px;min-height:calc(var(--row) * 7 + 112px)}
- .shelf-filters {gap:8px;justify-content:space-between}
- .shelf-filters button {font-size:clamp(13px,3.6vw,16px);min-height:44px;padding-bottom:6px}
- .tool-line a {gap:13px}
- .tool-line strong {font-size:20px}
- .tool-line small {font-size:14px}
- .tool-line:has(button) a>span {padding-right:47px}
- .line-demo {right:25px;padding:0 4px;font-size:13px}
- .line-icon {width:23px}
- .line-arrow {width:18px}
-}
-@media(max-width:365px) {
- .shelf-filters {gap:6px}
- .shelf-filters button {font-size:12px}
- .tool-line a {gap:10px}
- .tool-line strong {font-size:18px}
- .tool-line small {font-size:13px}
-}
-
 /* Working surfaces. Document previews, user palettes and QR pixels keep their own ink. */
 .app .utility-page,.app .tool-guide {max-width:1180px}
 .app .utility-page {padding-top:clamp(20px,3vw,44px)}
@@ -233,7 +94,6 @@ html.theme-swap,html.theme-swap *,html.theme-swap ::before,html.theme-swap ::aft
  display:grid;place-items:center;flex:none;color:var(--action);background:var(--soft);
  width:62px;height:62px;border-radius:18px;box-shadow:none;
 }
-.utility-title .tool-strands {width:20%;max-width:225px;margin-left:auto;color:var(--accent);opacity:.83}
 .utility-heading .utility-title p,.app .editor-top p,.app .simple-page>p {font-size:clamp(15px,1.2vw,18px);letter-spacing:-.015em;line-height:1.5;color:var(--muted)}
 .app .utility-heading,.app .editor-top {margin-bottom:clamp(24px,2.4vw,36px)}
 .app .utility-layout {gap:clamp(16px,2vw,30px)}
@@ -333,13 +193,11 @@ html.theme-swap,html.theme-swap *,html.theme-swap ::before,html.theme-swap ::aft
 @media(min-width:761px) and (max-width:1070px){
  .app .editor-actions {align-self:flex-start;justify-content:flex-start}
  .app .utility-card {padding:18px}
- .utility-title .tool-strands {width:16%}
 }
 @media(max-width:760px){
  .app .utility-card,.app .section-card,.app .preview-panel {border-radius:13px}
  .app .utility-card {padding:18px 16px;gap:16px}
  .app .field :is(input:not([type=color],[type=range],[type=checkbox],[type=radio]),select,textarea),.app .archive-search input {font-size:16px}
- .utility-title .tool-strands {display:none}
  .utility-heading .utility-title {align-items:flex-start;gap:12px;margin-top:12px}
  .utility-title .tool-icon {width:40px;height:40px;border-radius:11px}
  .utility-title .tool-icon svg {width:22px;height:22px}
@@ -383,30 +241,14 @@ html.theme-swap,html.theme-swap *,html.theme-swap ::before,html.theme-swap ::aft
  .identity-copy p {font-size:15px}
 }
 
-/* Motion belongs to the weave and to changes of state, never to a cursor over a field. */
+/* Keep editor fields stable during interactions. */
 .app .amount-change {animation:none}
 .app :is(.primary,.secondary,.text-button,.template-card) {translate:none}
 .app .mobile-tabs,.app .mobile-export,.app .top,.app .workspace-dock {animation:none}
 @media(prefers-reduced-motion:no-preference) {
  @keyframes select-tool {from{opacity:0;transform:scale(.91) translateY(3px)}}
  @keyframes rise {from{opacity:0;transform:translateY(7px)}}
- @keyframes draw-in {from{opacity:0;transform:scaleX(.93)}}
- @keyframes index-in {from{opacity:0;transform:translateX(9px)}}
- .intro-type>* {animation:rise .37s var(--ease) backwards}
- .intro-type p {animation-delay:55ms}
- .open-archive {animation-delay:100ms}
- .tool-strands {animation:draw-in .45s var(--ease);transform-origin:right}
- .tool-line {animation:index-in .22s var(--ease) backwards}
- .tool-line:nth-child(2) {animation-delay:25ms}
- .tool-line:nth-child(3) {animation-delay:50ms}
- .tool-line:nth-child(4) {animation-delay:75ms}
- .tool-line:nth-child(5) {animation-delay:100ms}
- .tool-line:nth-child(6) {animation-delay:125ms}
- .tool-line:nth-child(7) {animation-delay:150ms}
- .tool-line:focus-within,.tool-shelf:has(.shelf-filters :focus-visible) .tool-line {animation:none}
- .shelf-filters button:after,.open-archive svg,.line-icon,.line-arrow {transition:transform .21s var(--ease),color .18s}
- .tool-line strong {transition:color .18s}
- .app :is(.primary,.secondary,.identity-close,.weave-toggle,.open-archive,.utility-switch button,.archive-choice-grid button) {
+ .app :is(.primary,.secondary,.identity-close,.motion-button,.explore,.utility-switch button,.archive-choice-grid button) {
   transition:transform .18s var(--ease),color .16s,border-color .2s,background-color .2s;
  }
  .app .margin-bar i,.app .planner-track i {transition:transform .2s var(--ease)}
@@ -419,11 +261,6 @@ html.theme-swap,html.theme-swap *,html.theme-swap ::before,html.theme-swap ::aft
  .app .utility-card:hover,.app .section-card:hover {box-shadow:none}
  .app .utility-card:hover,.app .utility-title:hover .tool-icon {transform:none;translate:none}
 }
-@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
- .tool-line a:hover .line-arrow {transform:rotate(-45deg)}
- .tool-line a:hover .line-icon {transform:translateX(3px)}
- .open-archive:hover svg:last-child {transform:translate(2px,-2px)}
-}
 @media(prefers-reduced-motion:reduce) {
  .app *,.app *::before,.app *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .app button:not(:disabled):active {transform:none;scale:1}
@@ -434,6 +271,62 @@ html.theme-swap,html.theme-swap *,html.theme-swap ::before,html.theme-swap ::aft
 .app .dock-rail .language-code{font-size:12px;font-weight:650;letter-spacing:.04em;line-height:20px}
 @media(min-width:761px){.app .header-navigation .dock-rail>button.nav-language{width:38px;padding-inline:0}.app .nav-language .nav-label-short{display:none}}
 @media(max-width:760px){.app .dock-rail>button.nav-language .language-code{height:19px}.app .nav-language .nav-label-short{display:block;font-size:10px}}
+
+/* Animate colours in place so the canvas stays live and taps reach the
+   controls even when a user reverses the theme switch mid-transition. */
+@media(prefers-reduced-motion:no-preference) {
+ html.theme-swap {--motion-theme:260ms}
+ html.theme-swap :is(.top,.workspace-dock,.dock-rail,.utility-card,.utility-heading,.tool-visual,
+  .intro-type,.tools-desk,.archive-band,.shelf-head,.shelf-group,.section-card,.preview-panel,
+  .tool-icon,.studio-header,.motion-button,.explore,.archive-link,.entry-arrow,.brand-trigger,
+  .nav-label,.nav-symbol,.dock-rail>button,.shelf-filters button,.tools-desk strong,h1,h2,h3,p,em,small) {
+   transition:color .26s ease,background-color .26s ease,border-color .26s ease,transform .2s var(--ease);
+ }
+ html.theme-swap .tool-art stop {transition:stop-color .26s ease}
+ .app .nav-theme .nav-symbol svg {animation:theme-icon-in .26s var(--ease)}
+ .app :is(.utility-fields,.qr-preview) {animation:none}
+ .app .utility-card {animation:rise .32s var(--ease) backwards}
+ .app .utility-result {animation-delay:48ms}
+ .app .dock-menu .dock-category {
+   opacity:0;transform:translateY(4px);
+   transition:opacity .11s ease,transform .15s var(--ease)
+ }
+ .app .dock-menu.is-visible .dock-category {
+   opacity:1;transform:none;
+   transition:opacity .18s ease,transform .26s var(--ease)
+ }
+ .app .dock-menu.is-visible .dock-category:nth-child(2) {transition-delay:32ms}
+ .app .dock-menu.is-visible .dock-category:nth-child(3) {transition-delay:64ms}
+ .app .dock-menu:focus-within .dock-category {transition:none}
+ .app .back svg,.app .dock-category button svg {transition:transform .21s var(--ease)}
+ .app .section-toggle .section-icon {
+   transition:color .18s,background-color .2s,border-color .2s,transform .2s var(--ease)
+ }
+ .app .section-toggle[aria-expanded=true] .section-icon {
+   background:var(--soft);color:var(--action);border-color:transparent
+ }
+ .app :is(.mobile-tabs,.choice-group,.utility-switch,.editor-jump) button {
+   transition:background-color .17s,color .17s,box-shadow .19s var(--ease)
+ }
+ @media(hover:hover) and (pointer:fine) {
+   .app .back:hover svg {transform:translateX(-3px)}
+   .app .dock-category button:hover svg:first-child {transform:scale(1.09)}
+ }
+ @supports (transition-behavior:allow-discrete) {
+   .app dialog:is(.modal,.brand-story),.app dialog:is(.modal,.brand-story)::backdrop {
+     animation:none;opacity:0;
+     transition:opacity .16s ease,transform .2s var(--ease),display .2s allow-discrete,overlay .2s allow-discrete;
+   }
+   .app dialog:is(.modal,.brand-story) {transform:translateY(7px) scale(.985)}
+   .app dialog[open]:is(.modal,.brand-story),.app dialog[open]:is(.modal,.brand-story)::backdrop {
+     opacity:1;transform:none;
+   }
+   @starting-style {
+     .app dialog[open]:is(.modal,.brand-story),.app dialog[open]:is(.modal,.brand-story)::backdrop {opacity:0}
+     .app dialog[open]:is(.modal,.brand-story) {transform:translateY(9px) scale(.985)}
+   }
+ }
+}
 
 .app .brand-trigger .tools-footer-icon{width:33px;height:33px;flex:none;color:var(--accent)}
 .app .tools-intro .eyebrow{display:block;margin-bottom:12px}

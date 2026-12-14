@@ -13,7 +13,15 @@ Create quotes, calculate prices, generate QR codes, edit images, build brand kit
 - **Open source:** inspect the code, contribute improvements or build your own instance.
 - **Bilingual:** English and Italian interface and locale-aware document exports.
 
-This independent community edition is derived from Epinoia Tools v3.1.1 and is separate from the hosted commercial site.
+This independent community edition is derived from Epinoia Tools v3.4.1 and is separate from the hosted commercial site.
+
+## What's new in 3.4.1-community.1
+
+- Redesigned catalogue with original illustrations and a pausable animated tool stack.
+- Local favourites and recent tools, with controls to clear them.
+- Optional locally saved business profile, reusable in documents and brand kits.
+- Improved document previews, interface motion and accessibility.
+- Refreshed English copy and privacy information for the independent Community edition.
 
 ## What it includes
 
