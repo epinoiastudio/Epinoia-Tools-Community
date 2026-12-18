@@ -1,4 +1,4 @@
-/* Ametista. The same tints run through the stack and the seven illustrations. */
+/* Ametista. The same tints run through the stack and the eight illustrations. */
 :root {
  --glass-start:#a997fc;--glass-middle:#f9f8ff;--glass-end:#cdc3fc;
  --wire:#8663e4;--stack-star:#6030e2;--edge:#ae95fb;--figure-bg:#eeebfc;
@@ -220,3 +220,7 @@
  .favorite-tool svg {transition:transform .23s var(--ease)}
  .favorite-tool[aria-pressed=true] svg {transform:rotate(12deg) scale(1.09)}
 }
+
+[data-theme=dark] .em-on-light,:root:not([data-theme=dark]) .em-on-dark{display:none}
+.art-epimind .art-move{--pose:scale(1.09)}
+.nav-symbol img{border-radius:26%}

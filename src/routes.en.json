@@ -4,7 +4,7 @@
     "page": "home",
     "path": "/en/",
     "title": "Epinoia Tools Community",
-    "description": "Seven free tools for documents, business, design and the web. Work directly in your browser, without an account.",
+    "description": "Seven browser tools for quotes, projects and design. Plus Epimind, one memory for ChatGPT and Claude.",
     "public": true,
     "locale": "en"
   },
@@ -70,6 +70,15 @@
     "path": "/en/tools/project-planner/",
     "title": "Free project planner: deadlines and budgets | Epinoia Tools Community",
     "description": "Organise projects, deadlines, budgets and partial payments. Export your work plan as PDF and JSON.",
+    "public": true,
+    "locale": "en"
+  },
+  {
+    "id": "epimind",
+    "page": "epimind",
+    "path": "/en/tools/epimind/",
+    "title": "Epimind, shared memory for ChatGPT and Claude | Epinoia Tools Community",
+    "description": "Save project decisions, notes and progress in Epimind. Pick up where you left off in ChatGPT or Claude and control which assistants have access.",
     "public": true,
     "locale": "en"
   },

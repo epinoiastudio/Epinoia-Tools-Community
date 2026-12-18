@@ -94,7 +94,22 @@
     "tip": "Per un progetto da 600 €, suddividere le attività in preparazione, realizzazione e consegna aiuta a controllare gli avanzamenti. Il piano non sostituisce la contabilità.",
     "related": [
       "price",
-      "quote"
+      "quote",
+      "epimind"
+    ]
+  },
+  "epimind": {
+    "heading": "Come collegare gli assistenti",
+    "intro": "Usa lo stesso account ChatGPT per accedere a Epimind anche quando autorizzi Claude. Così entrambi gli assistenti ritrovano la stessa memoria.",
+    "steps": [
+      "Apri Epimind, accedi con ChatGPT e salva una breve nota.",
+      "Apri Collegamenti. Segui i passaggi per ogni assistente e verifica i permessi prima di autorizzarlo.",
+      "In una nuova chat chiedi all’assistente di cercare in Epimind la tua ultima nota."
+    ],
+    "tip": "Gli assistenti collegati vedono solo le ultime 20 voci. Evita password e dati sensibili.",
+    "related": [
+      "planner",
+      "brand"
     ]
   }
 }

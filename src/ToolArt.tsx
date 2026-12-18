@@ -22,6 +22,10 @@ export function ToolArt({kind}:{kind:ToolId}){
         <stop stopColor="#faf8ff"/><stop offset=".34" stopColor="#c0acff"/><stop offset=".74" stopColor="#8861ff"/><stop offset="1" stopColor="#5c34ef"/>
       </linearGradient>
     </defs>
+    {kind==='epimind'&&<g className="art-move">
+      <image className="em-on-light" href="/epimind-light.svg" x="48" y="-22" width="244" height="244"/>
+      <image className="em-on-dark" href="/epimind-dark.svg" x="48" y="-22" width="244" height="244"/>
+    </g>}
     {doc&&<g transform={kind==='quote'?'rotate(-9 170 100)':'rotate(8 170 100)'}>
       <g className="back-sheet"><rect x="106" y="36" width="104" height="132" rx="9" {...sheet} transform="rotate(-9 160 100)"/></g>
       <g className="art-move">

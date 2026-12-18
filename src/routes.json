@@ -4,7 +4,7 @@
     "page": "home",
     "path": "/",
     "title": "Epinoia Tools Community",
-    "description": "Sette strumenti gratuiti per documenti, business, design e web. Lavora direttamente nel browser, senza registrazione.",
+    "description": "Sette strumenti nel browser per preventivi, progetti e design. E con Epimind, una memoria per ChatGPT e Claude.",
     "public": true
   },
   {
@@ -63,6 +63,14 @@
     "path": "/strumenti/project-planner/",
     "title": "Planner progetti gratuito: scadenze e budget | Epinoia Tools Community",
     "description": "Organizza i progetti, le scadenze, il budget e i pagamenti anche parziali. Esporta il piano di lavoro in PDF e JSON.",
+    "public": true
+  },
+  {
+    "id": "epimind",
+    "page": "epimind",
+    "path": "/strumenti/epimind/",
+    "title": "Epimind, memoria condivisa tra ChatGPT e Claude | Epinoia Tools Community",
+    "description": "Salva decisioni, note e progressi in Epimind. Riprendi il lavoro su ChatGPT o Claude e scegli quali assistenti possono accedere alla tua memoria.",
     "public": true
   },
   {

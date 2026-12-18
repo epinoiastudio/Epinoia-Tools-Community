@@ -7,14 +7,19 @@ import {ToolsStack} from './ToolsWeave';
 import {ToolArt} from './ToolArt';
 import {toolPath,routeFor} from './routes';
 
+function EpimindIcon({size}:{size:number;strokeWidth:number}){
+ return <img src="/epimind-icon.svg" alt="" width={size} height={size}/>;
+}
+
 export const catalogData = [
   {name:'Documenti',summary:'Dalla prima offerta alla richiesta di pagamento.', items:[
     {id:'quote',icon:FileText,title:'Preventivi',desc:'Offerte in PDF con il tuo logo.'},
     {id:'proforma',icon:ReceiptText,title:'Fattura pro forma',desc:'Documento non fiscale in PDF.'}
   ]},
-  {name:'Business',summary:'Calcola i prezzi e tieni sotto controllo le scadenze.', items:[
+  {name:'Business',summary:'Gestisci prezzi, progetti e decisioni.', items:[
     {id:'price',icon:Calculator,title:'Prezzi e margini',desc:'Costi, ricarichi e guadagno.'},
-    {id:'planner',icon:CalendarDays,title:'Project Planner',desc:'Fasi, scadenze e pagamenti.'}
+    {id:'planner',icon:CalendarDays,title:'Project Planner',desc:'Fasi, scadenze e pagamenti.'},
+    {id:'epimind',icon:EpimindIcon,title:'Epimind',desc:'Una memoria per ChatGPT e Claude.'}
   ]},
   {name:'Design e web',summary:'Prepara i materiali da condividere con i clienti.', items:[
     {id:'qr',icon:QrCode,title:'Generatore QR Code',desc:'Codici verificati in PNG o SVG.'},
@@ -114,7 +119,7 @@ export function ToolShelf({initialCategory,onOpen,go,heading}:HomeProps){
     <section className="tools-intro">
       <div className="intro-type"><span className="eyebrow">EDIZIONE COMMUNITY</span>
         <h1 ref={heading} tabIndex={-1}>Strumenti per <em>chi crea.</em></h1>
-        <p>Prepara preventivi, pianifica il lavoro e crea il tuo kit grafico. Sette strumenti gratuiti, senza account.</p>
+        <p>Sette strumenti nel browser per preventivi, progetti e design. E con Epimind, una memoria per ChatGPT e Claude.</p>
         <div className="intro-actions">
           <button type="button" className="explore" onClick={explore}>Esplora gli strumenti <ArrowDown size={18}/></button>
           {archiveLink}

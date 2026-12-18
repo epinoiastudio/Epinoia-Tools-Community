@@ -10,7 +10,7 @@ export function chooseLocale(explicit:unknown,saved:unknown,browser:string|undef
 function readLocale():Locale{
  if(typeof window==='undefined')return 'it';
  const query=new URLSearchParams(window.location.search).get('lang');
- const explicit=valid(query)?query:/^\/en(?:\/|$)/.test(window.location.pathname)?'en':undefined;
+ const explicit=valid(query)?query:/^\/en(?:\/|$)/.test(window.location.pathname)?'en':/^\/strumenti\/epimind\/?$/.test(window.location.pathname)?'it':undefined;
  let saved:unknown;
  try{saved=window.localStorage.getItem(languageKey)}catch{/* storage can be disabled */}
  return chooseLocale(explicit,saved,window.navigator.languages?.[0]||window.navigator.language);

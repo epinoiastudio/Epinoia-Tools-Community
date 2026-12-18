@@ -94,7 +94,22 @@
     "tip": "For a €600 project, splitting tasks into preparation, development and delivery helps track progress. The plan does not replace accounting.",
     "related": [
       "price",
-      "quote"
+      "quote",
+      "epimind"
+    ]
+  },
+  "epimind": {
+    "heading": "How to connect your assistants",
+    "intro": "Use the same ChatGPT account each time you sign in to Epimind, including when you authorise Claude. Both assistants can then use the same memory.",
+    "steps": [
+      "Open Epimind, sign in with ChatGPT and save a short note.",
+      "Open Connections. Follow the instructions for each assistant and check the permissions before approving.",
+      "In a new chat, ask the assistant to check Epimind for your latest note."
+    ],
+    "tip": "Only the latest 20 entries are available to connected assistants. Avoid passwords and sensitive information.",
+    "related": [
+      "planner",
+      "brand"
     ]
   }
 }
