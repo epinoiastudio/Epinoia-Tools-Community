@@ -19,7 +19,7 @@ Create quotes, calculate prices, generate QR codes, edit images, build brand kit
 
 This independent community edition is derived from Epinoia Tools v3.4.1 and is separate from the hosted commercial site.
 
-## 3.5.0-community.1 · Epimind
+## 3.5.1-community.1 · Epimind
 The eighth catalogue entry is a bilingual local walkthrough of Epimind, a separate hosted service. Opening the service is optional and requires a ChatGPT account to use memory. No local work is transferred. The seven built-in tools still work independently. Epimind branding belongs to Epinoia and is not included in the MIT code license.
 
 ## What's new in 3.4.1-community.1

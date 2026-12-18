@@ -755,5 +755,15 @@
   "Gestisci prezzi, progetti e decisioni.": "Manage pricing, projects and decisions.",
   "Epimind si apre su un sito separato e richiede l’accesso con ChatGPT per usare la memoria. Nessuna bozza o informazione dell’archivio locale viene trasferita.": "Epimind opens on a separate site and requires ChatGPT sign-in to use memory. No drafts or information from the local archive are transferred.",
   "8 strumenti · 3 categorie": "8 tools · 3 categories",
-  "Una memoria per ChatGPT e Claude.": "One memory for ChatGPT and Claude."
+  "Una memoria per ChatGPT e Claude.": "One memory for ChatGPT and Claude.",
+  "Modello ": "Template ",
+  "QR da correggere": "Check your QR code",
+  "Verifica leggibilità…": "Checking readability…",
+  "Inserisci il contenuto": "Enter your content",
+  "Controllo in corso": "Checking the code",
+  "In attesa dei dati": "Waiting for input",
+  "Contenuto copiato": "Content copied",
+  "Copia contenuto del QR": "Copy QR content",
+  "La password Wi-Fi non viene salvata: dovrai reinserirla alla riapertura.": "Your Wi-Fi password is not saved. Enter it again when you reopen this code.",
+  "Salva contenuto e stile per rigenerare il QR. Non inserire dati riservati.": "Save the content and style to recreate this QR code. Do not enter confidential data."
 }
