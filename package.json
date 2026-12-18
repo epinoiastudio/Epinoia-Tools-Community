@@ -1,6 +1,6 @@
 {
   "name": "epinoia-tools-community",
-  "version": "3.5.1-community.1",
+  "version": "3.5.2-community.1",
   "private": true,
   "type": "module",
   "scripts": {

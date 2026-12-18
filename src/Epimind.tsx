@@ -5,7 +5,7 @@ import {useDecorativeMotion} from './motion';
 import './epimind.css';
 
 const en=locale==='en';
-const app='https://epimind.silkensage129.chatgpt.site/'+(en?'?lang=en':'');
+const app='https://epimind.epinoiastudio.it/'+(en?'?lang=en':'');
 const examples=en?[
  ['Decision','The podcast launches on Friday.','When should we publish the trailer?','The launch is on Friday. How about a teaser on Wednesday?'],
  ['Progress','The first three interviews are edited.','Where did we leave off?','Three interviews are ready. Let’s start with the fourth.'],
