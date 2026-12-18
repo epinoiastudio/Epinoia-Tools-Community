@@ -330,3 +330,37 @@
 
 .app .brand-trigger .tools-footer-icon{width:33px;height:33px;flex:none;color:var(--accent)}
 .app .tools-intro .eyebrow{display:block;margin-bottom:12px}
+
+/* Keep the primary document actions above the fold, including on narrow screens. */
+.app .editor-actions {align-items:center}
+.app .editor-actions .extra-toggle[aria-expanded=true] {border-color:var(--action);color:var(--action)}
+.app .extra-toggle[aria-expanded=true] svg {transform:rotate(180deg)}
+.app .editor-more:not([hidden]) {
+ display:flex; flex:1 0 100%; gap:8px; flex-wrap:wrap; justify-content:inherit;
+ padding-top:10px; border-top:1px solid var(--line)
+}
+@media(max-width:760px) {
+ .app .editor-top {gap:14px;margin-bottom:16px}
+ .app .editor-top h1 {margin:8px 0}
+ .app .editor-top>div>p {font-size:14px;line-height:1.4}
+ .app .editor-actions {gap:7px;justify-content:stretch}
+ .app .editor-actions>button.compact {flex:1 1 auto;padding:8px 10px;white-space:nowrap;gap:6px}
+ .app .editor-more:not([hidden]) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app .editor-more>button:last-child:nth-child(odd) {grid-column:1/-1}
+ .app .editor-panel .field input, .app .editor-panel textarea {scroll-margin-bottom:calc(165px + env(safe-area-inset-bottom))}
+}
+@media(max-width:370px) {
+ .app .editor-actions>button.compact {font-size:12px;padding:8px}
+ .app .editor-actions>button:not(.extra-toggle) svg {display:none}
+}
+
+.app .issuer-brand {grid-column:1/-1;min-width:0}
+.app .issuer-brand .logo-upload:last-child {margin-bottom:0}
+.app .plan-from-total {margin-top:10px;min-height:44px}
+@media(max-width:760px) {
+ .app .editor-panel .section-toggle {min-height:64px}
+ .app .editor-panel input:focus,.app .editor-panel textarea:focus {scroll-margin-block:110px calc(180px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px) {
+ .app .editor-top>div:first-child>p {font-size:13px}
+}

@@ -55,7 +55,7 @@ export function localizePlugin(){
 
 // Audit every visible static JSX text node and literal UI attribute. Keep a small,
 // explicit allowlist for language-neutral text (names, technical units and symbols).
-const neutral=new Set(['Community','community','Epinoia Tools Community','Epinoia Tools Community home','v3.5.2-community.1','ἐπίνοια','Epinoia','epinoia','Tools','Tools.','tools','Studio','Brand Studio','Project Planner','Business','Home','Editor','Demo','PDF','JSON','PNG','JPG','SVG','WebP','Wi-Fi','Email','WhatsApp','WPA','WEP','WPA / WPA2','S','M','L','Aa','Aa Bb Cc 0123456789','A4','· A4','BRAND / PREVIEW','Social 4:5','Timeline','PNG:','px','px ·','/h','epinoia-qr','English','Italiano','Epinoia Tools home','IT','EN','×']);
+const neutral=new Set(['Community','community','Epinoia Tools Community','Epinoia Tools Community home','v3.6.0-community.1','ἐπίνοια','Epinoia','epinoia','Tools','Tools.','tools','Studio','Brand Studio','Project Planner','Business','Home','Editor','Demo','PDF','JSON','PNG','JPG','SVG','WebP','Wi-Fi','Email','WhatsApp','WPA','WEP','WPA / WPA2','S','M','L','Aa','Aa Bb Cc 0123456789','A4','· A4','BRAND / PREVIEW','Social 4:5','Timeline','PNG:','px','px ·','/h','epinoia-qr','English','Italiano','Epinoia Tools home','IT','EN','×']);
 export function untranslatedStaticCopy(code,filename){
  const ast=ts.createSourceFile(filename,code,ts.ScriptTarget.Latest,true,filename.endsWith('.tsx')?ts.ScriptKind.TSX:ts.ScriptKind.TS);
  const missing=new Set();

@@ -119,7 +119,7 @@ export function ToolShelf({initialCategory,onOpen,go,heading}:HomeProps){
     <section className="tools-intro">
       <div className="intro-type"><span className="eyebrow">EDIZIONE COMMUNITY</span>
         <h1 ref={heading} tabIndex={-1}>Strumenti per <em>chi crea.</em></h1>
-        <p>Sette strumenti nel browser per preventivi, progetti e design. E con Epimind, una memoria per ChatGPT e Claude.</p>
+        <p>Otto strumenti per il tuo lavoro. Sette gratuiti nel browser, più Epimind per condividere la memoria tra ChatGPT e Claude.</p>
         <div className="intro-actions">
           <button type="button" className="explore" onClick={explore}>Esplora gli strumenti <ArrowDown size={18}/></button>
           {archiveLink}

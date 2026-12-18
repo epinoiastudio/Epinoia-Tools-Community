@@ -751,7 +751,7 @@
   "Chi ospita questa edizione è responsabile della propria informativa, dei log tecnici e dei servizi eventualmente aggiunti. Non usare dati reali in demo, issue o test. I preventivi e le pro forma non sono fatture fiscali.": "Anyone hosting this edition is responsible for their own privacy notice, technical logs and any additional services. Do not use real data in demos, issues or tests. Quotes and pro forma documents are not tax invoices.",
   "Inserisci un indirizzo completo, es. https://example.com.": "Enter a complete address, e.g. https://example.com.",
   "I preferiti e gli ultimi tre strumenti sono memorizzati sul dispositivo; i recenti si aggiornano automaticamente durante la navigazione. Puoi rimuovere i preferiti e svuotare i recenti dalla home. Il profilo attività contiene soltanto i dati professionali e il kit grafico che scegli di salvare; non è un account e non contiene i dati dei clienti, i documenti o gli importi. Puoi aggiornare o eliminare il profilo nei relativi controlli.": "Favourites and the last three tools are stored on your device; recent tools update automatically as you navigate. You can remove favourites and clear recent tools from the home page. The business profile contains only the business details and brand kit you choose to save; it is not an account and does not contain customer data, documents or amounts. You can update or delete the profile using its controls.",
-  "Sette strumenti nel browser per preventivi, progetti e design. E con Epimind, una memoria per ChatGPT e Claude.": "Seven browser tools for quotes, projects and design. Plus Epimind, one memory for ChatGPT and Claude.",
+  "Otto strumenti per il tuo lavoro. Sette gratuiti nel browser, più Epimind per condividere la memoria tra ChatGPT e Claude.": "Eight tools for your work. Seven free browser tools, plus Epimind for sharing memory between ChatGPT and Claude.",
   "Gestisci prezzi, progetti e decisioni.": "Manage pricing, projects and decisions.",
   "Epimind si apre su un sito separato e richiede l’accesso con ChatGPT per usare la memoria. Nessuna bozza o informazione dell’archivio locale viene trasferita.": "Epimind opens on a separate site and requires ChatGPT sign-in to use memory. No drafts or information from the local archive are transferred.",
   "8 strumenti · 3 categorie": "8 tools · 3 categories",
@@ -765,5 +765,18 @@
   "Contenuto copiato": "Content copied",
   "Copia contenuto del QR": "Copy QR content",
   "La password Wi-Fi non viene salvata: dovrai reinserirla alla riapertura.": "Your Wi-Fi password is not saved. Enter it again when you reopen this code.",
-  "Salva contenuto e stile per rigenerare il QR. Non inserire dati riservati.": "Save the content and style to recreate this QR code. Do not enter confidential data."
+  "Salva contenuto e stile per rigenerare il QR. Non inserire dati riservati.": "Save the content and style to recreate this QR code. Do not enter confidential data.",
+  "Crea piano di lavoro": "Create project plan",
+  "Crea piano": "Create plan",
+  "Esempio": "Example",
+  "Altro": "More",
+  "Completa il preventivo prima di creare il piano.": "Complete the quote before creating the plan.",
+  "Il piano può contenere fino a 60 voci.": "A plan can include up to 60 items.",
+  "Il totale supera il limite del piano.": "The total exceeds the plan limit.",
+  "Per il piano, limita titolo, cliente e nomi delle voci a 150 caratteri.": "Limit the project title, client name and item names to 150 characters for the plan.",
+  "Copiamo titolo, cliente e voci. Il totale finale viene ripartito tra le fasi. Le date partono da oggi e puoi cambiarle. Il preventivo resta invariato.": "We’ll copy the title, client name and items. The final total is split across phases. Dates start today and can be edited. The quote stays unchanged.",
+  "Il piano aperto contiene modifiche non salvate. Se confermi, le perderai. ": "The current plan has unsaved changes. If you confirm, you will lose them. ",
+  "Sostituire il piano in memoria?": "Replace the current plan?",
+  "Creare un piano dal preventivo?": "Create a plan from this quote?",
+  "Piano in memoria. Controlla le date e salvalo quando vuoi.": "Plan ready. Check the dates and save when you’re ready."
 }

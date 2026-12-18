@@ -1,4 +1,4 @@
-import {decimal,localDate,uid} from './model';
+import {calculate,decimal,errors,localDate,uid,type Quote} from './model';
 export type Brand={name:string;tagline:string;colors:string[];font:'sans'|'serif'|'mono';logo:string};
 export const palettes=[{name:'Contemporary',colors:['#6E52EC','#211B2B','#F1EBFF','#FFFFFF']},{name:'Botanical',colors:['#246B55','#183C31','#DFEEE5','#FAFCF9']},{name:'Editorial',colors:['#9C735C','#332923','#F3E9DF','#FFFFFF']},{name:'Ocean',colors:['#285C91','#122D47','#DEECFA','#FFFFFF']}];
 export const initialBrand=():Brand=>({name:'',tagline:'',colors:[...palettes[0].colors],font:'sans',logo:''});
@@ -26,3 +26,23 @@ export function planTotals(p:Plan){let scheduled=decimal('0')!,paid=decimal('0')
 export function timeline(p:Plan){const rows=p.phases.filter(v=>validDate(v.start)&&validDate(v.end)&&v.end>=v.start);if(!rows.length)return [];const day=86400000,t=(s:string)=>Date.parse(s+'T00:00:00Z');const first=Math.min(...rows.map(v=>t(v.start))),last=Math.max(...rows.map(v=>t(v.end)))+day,span=last-first;return rows.map(v=>({id:v.id,left:(t(v.start)-first)/span*100,width:(t(v.end)+day-t(v.start))/span*100}))}
 export function validatePlan(value:unknown):Plan{if(!value||typeof value!=='object')throw Error('Piano non valido.');const x=value as Record<string,unknown>,str=(v:unknown,n:number)=>{if(typeof v!=='string'||v.length>n)throw Error('Campo non valido.');return v};if(x.schema!==1||!Array.isArray(x.phases)||x.phases.length>60)throw Error('Formato piano non supportato.');const accent=str(x.accent,7);lum(accent);const phases=x.phases.map((v:unknown)=>{if(!v||typeof v!=='object')throw Error('Fase non valida.');const a=v as Record<string,unknown>;if(!['todo','doing','done'].includes(String(a.status))||typeof a.paid!=='boolean')throw Error('Stato non valido.');return {id:uid(),name:str(a.name,150),start:str(a.start,10),end:str(a.end,10),status:a.status as Phase['status'],amount:str(a.amount,25),paid:a.paid,...(a.received!==undefined?{received:str(a.received,25)}:{})}});return {schema:1,name:str(x.name,150),client:str(x.client,150),notes:str(x.notes,3000),budget:str(x.budget,25),accent,phases}}
 export function examplePlan():Plan{const p=newPlan(),start=localDate(),add=(n:number)=>{const d=new Date(start+'T12:00:00');d.setDate(d.getDate()+n);return localDate(d)};return {...p,name:'Sito web dimostrativo',client:'Progetto Aurora',budget:'1200',phases:[{...newPhase(),name:'Analisi e proposta',start,end:add(2),status:'done',amount:'300',paid:true},{...newPhase(),name:'Design e sviluppo',start:add(3),end:add(10),status:'doing',amount:'600'},{...newPhase(),name:'Consegna e revisione',start:add(11),end:add(14),amount:'300'}]}}
+
+// Round cumulative shares so discounts, taxes and fractional quantities never lose a cent.
+export function planFromQuote(q:Quote):Plan {
+ if(q.kind==='proforma'||errors(q).length)throw Error('Completa il preventivo prima di creare il piano.');
+ if(q.items.length>60)throw Error('Il piano può contenere fino a 60 voci.');
+ const {total,subtotal,lines}=calculate(q);
+ if(total.gt('999999999999.99'))throw Error('Il totale supera il limite del piano.');
+ const title=q.title.trim()||q.number.trim();
+ if([title,q.client.name,...q.items.map(i=>i.title)].some(s=>s.trim().length>150))
+   throw Error('Per il piano, limita titolo, cliente e nomi delle voci a 150 caratteri.');
+ let running=decimal('0')!,allocated=decimal('0')!;
+ const phases=q.items.map((item,index)=>{
+   running=running.plus(lines[index]);
+   const through=subtotal.isZero()?total:total.mul(running).div(subtotal).toDecimalPlaces(2);
+   const amount=through.minus(allocated).toFixed(2);
+   allocated=through;
+   return {...newPhase(),name:item.title.trim(),amount};
+ });
+ return {...newPlan(),name:title,client:q.client.name.trim(),budget:total.toFixed(2),phases};
+}

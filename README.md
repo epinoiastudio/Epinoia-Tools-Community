@@ -19,6 +19,9 @@ Create quotes, calculate prices, generate QR codes, edit images, build brand kit
 
 This independent community edition is derived from Epinoia Tools v3.4.1 and is separate from the hosted commercial site.
 
+## 3.6.0-community.1 · From quote to project
+Turn a completed quote into an editable local plan. Each line becomes a phase. The total including discounts and tax is allocated proportionally, down to the cent. Dates start at today and can be edited. Check before replacing the current plan. No automatic save or remote transfer.
+
 ## 3.5.2-community.1 · Epimind
 The eighth catalogue entry is a bilingual local walkthrough of [Epimind](https://epimind.epinoiastudio.it/?lang=en), a separate hosted service. Opening the service is optional and requires a ChatGPT account to use memory. No local work is transferred. The seven built-in tools still work independently. Epimind branding belongs to Epinoia and is not included in the MIT code license.
 
