@@ -1,0 +1,1 @@
+(function(){try{var v=localStorage.getItem('epinoia-tools-community-theme');var d=v==='system'?matchMedia('(prefers-color-scheme: dark)').matches:v!=='light';document.documentElement.dataset.theme=d?'dark':'light';document.querySelector('meta[name=theme-color]').setAttribute('content',d?'#000000':'#f8f7fd')}catch(e){}})();

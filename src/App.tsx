@@ -85,24 +85,41 @@ function useWorkspaceMotion(page:Page){
  },[page]);
 }
 
-function ToolDock({page,kind,go,openTool,theme,toggleTheme,changeLanguage,desktop=false}:{page:Page;kind?:DocumentKind;go:(p:Page)=>void;openTool:(id:ToolId)=>void;theme:Theme;toggleTheme:()=>void;changeLanguage:()=>void;desktop?:boolean}){
+function ToolDock({page,kind,go,openTool,desktop=false,action}:{page:Page;kind?:DocumentKind;go:(p:Page)=>void;openTool:(id:ToolId)=>void;desktop?:boolean;action?:ReactNode}){
  const [open,setOpen]=useState(false),trigger=useRef<HTMLButtonElement>(null),dock=useRef<HTMLElement>(null),panel=useRef<HTMLDivElement>(null),keyboardOpen=useRef(false),menuId=useId();
  useEffect(()=>{setOpen(false)},[page,kind]);
  useEffect(()=>{if(open&&keyboardOpen.current){keyboardOpen.current=false;panel.current?.querySelector<HTMLButtonElement>('.dock-category>button')?.focus({preventScroll:true})}},[open]);
  useEffect(()=>{const media=matchMedia('(min-width:761px)');const close=()=>setOpen(false);media.addEventListener('change',close);return()=>media.removeEventListener('change',close)},[]);
- useEffect(()=>{if(!open)return;const click=(e:PointerEvent)=>{if(e.target instanceof Node&&!dock.current?.contains(e.target))setOpen(false)};const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){setOpen(false);trigger.current?.focus({preventScroll:true})}};document.addEventListener('pointerdown',click);document.addEventListener('keydown',key);return()=>{document.removeEventListener('pointerdown',click);document.removeEventListener('keydown',key)}},[open]);
+ useEffect(()=>{
+  if(!open)return;
+  function dismiss(event:Event){
+   if(event.target instanceof Node&&!dock.current?.contains(event.target))setOpen(false);
+  }
+  function escape(event:KeyboardEvent){
+   if(event.key!=='Escape')return;
+   setOpen(false);
+   trigger.current?.focus({preventScroll:true});
+  }
+  document.addEventListener('pointerdown',dismiss);
+  document.addEventListener('focusin',dismiss);
+  document.addEventListener('keydown',escape);
+  return ()=>{
+   document.removeEventListener('pointerdown',dismiss);
+   document.removeEventListener('focusin',dismiss);
+   document.removeEventListener('keydown',escape);
+  };
+ },[open]);
  const active=(id:ToolId)=>id==='quote'?page==='editor'&&kind!=='proforma':id==='proforma'?page==='editor'&&kind==='proforma':page===id;
  const icon=(glyph:ReactNode,label:string)=><><span className="nav-symbol" aria-hidden="true">{glyph}</span><span className="nav-label nav-label-full" aria-hidden="true">{label}</span><span className="nav-label nav-label-short" aria-hidden="true">{label}</span></>;
  const toolsActive=!['home','drafts','privacy'].includes(page);
  return <nav ref={dock} className={'workspace-dock '+(desktop?'header-navigation':'mobile-workspace-dock')+(open?' menu-open':'')} aria-label={desktop?'Navigazione desktop':'Navigazione mobile'}>
  <div className="dock-rail">
- <button className={page==='home'?'active':''} aria-current={page==='home'?'page':undefined} aria-label="Home" onClick={()=>{setOpen(false);go('home')}}>{icon(<Home size={21} strokeWidth={1.65}/>,'Home')}</button>
+ <button className={!open&&page==='home'?'active':''} aria-current={page==='home'?'page':undefined} aria-label="Home" onClick={()=>{setOpen(false);go('home')}}>{icon(<Home size={21} strokeWidth={1.65}/>,'Home')}</button>
  <button ref={trigger} className={toolsActive||open?'active':''} aria-expanded={open} aria-current={toolsActive?'location':undefined} aria-controls={menuId} aria-label="Strumenti" onClick={e=>{keyboardOpen.current=!open&&e.detail===0;setOpen(v=>!v)}} onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();if(open)panel.current?.querySelector<HTMLButtonElement>('.dock-category>button')?.focus({preventScroll:true});else{keyboardOpen.current=true;setOpen(true)}}}}>{icon(<Grid2X2 size={21} strokeWidth={1.65}/>,'Strumenti')}<ChevronDown className="dock-indicator" size={13} aria-hidden="true"/></button>
- <button className={page==='drafts'?'active':''} aria-current={page==='drafts'?'page':undefined} aria-label="Archivio" onClick={()=>{setOpen(false);go('drafts')}}>{icon(<FolderOpen size={21} strokeWidth={1.65}/>,'Archivio')}</button>
- <button className="nav-theme" aria-label={'Cambia tema, attuale '+theme} title="Cambia tema" onClick={toggleTheme}>{icon(theme==='dark'?<Moon size={21} strokeWidth={1.65}/>:theme==='light'?<Sun size={21} strokeWidth={1.65}/>:<Monitor size={21} strokeWidth={1.65}/>,'Tema')}</button>
- <button type="button" className="nav-language" title={locale==='it'?'English':'Italiano'} onClick={changeLanguage}><span className="language-code">{locale.toUpperCase()}</span><span className="nav-label nav-label-short">Lingua</span><span className="sr-only">{locale==='it'?'Passa all’inglese':'Switch to Italian'}</span></button>
+ <button className={!open&&page==='drafts'?'active':''} aria-current={page==='drafts'?'page':undefined} aria-label="Archivio" onClick={()=>{setOpen(false);go('drafts')}}>{icon(<FolderOpen size={21} strokeWidth={1.65}/>,'Archivio')}</button>
  </div>
- <div ref={panel} className={'dock-menu'+(open?' is-visible':'')} id={menuId} inert={!open} aria-hidden={!open}><div className="dock-menu-heading"><div className="dock-menu-title"><b>Esplora gli strumenti</b><small>8 strumenti · 3 categorie</small></div><button className="icon-btn" aria-label="Chiudi strumenti" onClick={()=>{setOpen(false);trigger.current?.focus({preventScroll:true})}}><X size={18}/></button></div><div className="dock-menu-categories">{catalogData.map(g=><div className="dock-category" key={g.name}><span>{g.name}</span>{g.items.map(t=><button key={t.id} aria-current={active(t.id)?'page':undefined} className={active(t.id)?'current':''} onClick={()=>{setOpen(false);openTool(t.id)}}><span className="nav-symbol"><t.icon size={21} strokeWidth={1.65}/></span><span className="dock-tool-label">{t.title}{desktop&&<small>{t.desc}</small>}</span><ArrowRight size={14}/></button>)}</div>)}</div></div>
+ {action&&<div className="dock-document" onClick={()=>setOpen(false)}>{action}</div>}
+ <div ref={panel} className={'dock-menu'+(open?' is-visible':'')} id={menuId} inert={!open} aria-hidden={!open}><div className="dock-menu-heading"><div className="dock-menu-title"><b>Strumenti</b></div><button className="icon-btn" aria-label="Chiudi strumenti" onClick={()=>{setOpen(false);trigger.current?.focus({preventScroll:true})}}><X size={18}/></button></div><div className="dock-menu-categories">{catalogData.map(g=><div className="dock-category" key={g.name}><span>{g.name}</span>{g.items.map(t=><button key={t.id} aria-current={active(t.id)?'page':undefined} className={active(t.id)?'current':''} onClick={()=>{setOpen(false);openTool(t.id)}}><span className="nav-symbol"><t.icon size={21} strokeWidth={1.65}/></span><span className="dock-tool-label">{t.title}{desktop&&<small>{t.desc}</small>}</span><ArrowRight size={14}/></button>)}</div>)}</div></div>
  </nav>
 }
 
@@ -117,9 +134,12 @@ useEffect(()=>recordVisit(routeFor(page,q.kind).id),[page,q.kind]);const itemLis
 const catalogOrigin=useRef<{id:ToolId,category:string}|null>(null);
 const navigate=(p:Page)=>{if(p==='home')catalogOrigin.current=null;setPage(p);setMessage('');window.scrollTo({top:0});};
 const returnToTools=()=>{
-  if(!catalogOrigin.current){
-    const id=page==='editor'?(q.kind??'quote'):page;
-    if(id!=='home'&&id!=='privacy'&&id!=='drafts')catalogOrigin.current={id,category:'Tutti'};
+  const id=page==='editor'?(q.kind??'quote'):page;
+  if(id!=='home'&&id!=='privacy'&&id!=='drafts'){
+    // A tool switch or shortcut can leave the original catalogue filter.
+    const category=catalogOrigin.current?.category;
+    const visible=catalogData.some(group=>group.name===category&&group.items.some(item=>item.id===id));
+    catalogOrigin.current={id,category:category&&visible?category:'Tutti'};
   }
   setPage('home');setMessage('');
 };
@@ -191,7 +211,10 @@ const openTool=(id:ToolId)=>{if(id==='quote'||id==='proforma'){const kind=id==='
 const transferPrice=(price:string,title:string)=>{chooseDestination('Dove inserire il prezzo?',doc=>{const items=[...doc.items];const first=items.length===1&&items[0].title===''&&items[0].description===''&&items[0].price===''&&items[0].quantity==='1';if(!first&&items.length>=200){notify('Il documento ha già 200 voci.',true);return doc}const row={...newItem(),title:title.trim().slice(0,300)||'Servizio / prodotto',price};if(first)items[0]=row;else items.push(row);setOpen(prev=>prev.includes('items')?prev:[...prev,'items']);return {...doc,items}})};
 const changeLanguage=()=>{if(busy){notify('Attendi la fine dell’operazione.',true);return}const next=locale==='it'?'en':'it';const action=()=>{languageReloadConfirmed.current=true;try{navigateLanguage(next,routeFor(page,q.kind,next).path)}catch{languageReloadConfirmed.current=false;notify('Cambio lingua non riuscito.',true)}};if(dirty||planDirty||brandDirty||Object.values(workDirty).some(Boolean)){setConfirm({title:'Cambiare lingua?',body:'Il cambio di lingua ricarica la pagina. Le modifiche non salvate andranno perse; i lavori archiviati rimangono disponibili. Salva o esporta prima i lavori che vuoi conservare.',action});return}action()};
 const sec=(id:string,index:string,title:string,subtitle:string,icon:ReactNode,children:ReactNode)=><Section key={id} id={id} index={index} title={title} subtitle={subtitle} icon={icon} open={open.includes(id)} onToggle={()=>toggle(id)}>{children}</Section>;
-return <div className="app" data-page={page}><div className="reading-progress" aria-hidden="true"/><a className="skip" href="#main">Salta al contenuto</a><header className="top"><div className="brand"><BrandStory/><span className="brand-sep"/><button className="tools-home" onClick={()=>navigate('home')} aria-label="Epinoia Tools Community home">tools<span className="brand-dot">.</span></button></div><ToolDock changeLanguage={changeLanguage} page={page} kind={q.kind} go={navigate} openTool={openTool} theme={theme} toggleTheme={changeTheme} desktop/><div className="top-right"></div></header>
+return <div className="app" data-page={page}><div className="reading-progress" aria-hidden="true"/><a className="skip" href="#main">Salta al contenuto</a><header className="top"><div className="brand"><BrandStory/><span className="brand-sep"/><button className="tools-home" onClick={()=>navigate('home')} aria-label="Epinoia Tools Community home">tools<span className="brand-dot">.</span></button></div><ToolDock page={page} kind={q.kind} go={navigate} openTool={openTool} desktop/><div className="top-right">
+ <button type="button" className="nav-theme" aria-label={'Cambia tema, attuale '+theme} title="Cambia tema" onClick={changeTheme}>{theme==='dark'?<Moon size={21} strokeWidth={1.65}/>:theme==='light'?<Sun size={21} strokeWidth={1.65}/>:<Monitor size={21} strokeWidth={1.65}/>}</button>
+ <button type="button" className="nav-language" title={locale==='it'?'English':'Italiano'} onClick={changeLanguage}><span className="language-code">{locale.toUpperCase()}</span><span className="sr-only">{locale==='it'?'Passa all’inglese':'Switch to Italian'}</span></button>
+</div></header>
 <main id="main" className={(page==='editor'?'main editor-main':'main content-main')+' route-enter'}>
 {page==='epimind'&&<Suspense fallback={<div className="utility-loading" role="status"><LoaderCircle className="spin" size={24}/> Apertura strumento…</div>}><Epimind heading={heading} back={returnToTools}/></Suspense>}
 {page==='home'&&<ToolShelf heading={heading} initialCategory={catalogOrigin.current?.category} onOpen={(id,category)=>{catalogOrigin.current={id,category};openTool(id)}} go={navigate}/>}
@@ -224,5 +247,12 @@ return <div className="app" data-page={page}><div className="reading-progress" a
 {page==='drafts'&&<Suspense fallback={<div className="utility-loading" role="status"><LoaderCircle className="spin" size={24}/> Apertura archivio…</div>}><ArchivePage Paper={Paper} heading={heading} onNew={newArchiveTool} onOpenQuote={openArchivedQuote} onOpenWork={openArchivedWork} onQuoteChange={changedQuote} onWorkChange={changedWork}/></Suspense>}
 {page==='privacy'&&<Suspense fallback={<LoaderCircle className="spin"/>}><PrivacyPage heading={heading} system={theme==='system'} onArchive={()=>navigate('drafts')} onSystem={()=>setTheme('system')}/></Suspense>}
 {page!=='home'&&page!=='privacy'&&page!=='drafts'&&<Suspense fallback={null}><ToolGuide routeId={routeFor(page,q.kind).id} onOpen={openTool}/></Suspense>}
-</main>{page==='editor'&&<div className="mobile-export"><div><small>{q.kind==='proforma'?'Totale pro forma':'Totale preventivo'}</small><b className="amount-change" key={t.total.toFixed(2)}>{money(t.total)}</b></div><button className="primary" disabled={busy} onClick={()=>exportPDF()}>{busy?<LoaderCircle className="spin" size={18}/>:<Download size={18}/>} PDF</button></div>}<footer className="footer"><div className="tools-footer-brand"><ToolsGlyph className="tools-footer-icon"/><div><b>Epinoia Tools Community</b><span>Edizione Community · strumenti locali</span></div></div><div className="footer-links"><a className="text-button" href={routeFor('privacy').path} onClick={e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();navigate('privacy')}}>Privacy e cookie</a></div><small>v3.6.0-community.1</small></footer><ToolDock changeLanguage={changeLanguage} page={page} kind={q.kind} go={navigate} openTool={openTool} theme={theme} toggleTheme={changeTheme}/><input hidden ref={importRef} type="file" accept=".json,application/json" onChange={loadJSON}/><input hidden ref={logoRef} type="file" accept="image/png,image/jpeg,image/webp" onChange={chooseLogo}/>{message&&<div role={problem?'alert':'status'} className={'toast'+(problem?' toast-error':'')}>{problem?<AlertCircle size={20}/>:<CheckCircle2 size={20}/>}<span>{message}</span><button className="icon-btn" aria-label="Chiudi notifica" onClick={()=>setMessage('')}><X size={16}/></button></div>}<dialog ref={dialogRef} onCancel={()=>setConfirm(null)} className="modal">{confirm&&<><h2>{confirm.title}</h2><p>{confirm.body}</p><div className="actions"><button className="secondary" onClick={()=>setConfirm(null)} autoFocus>Annulla</button>{confirm.choices?confirm.choices.map(c=><button key={c.label} className="secondary destination-choice" onClick={()=>{setConfirm(null);c.action()}}>{c.label}<ArrowRight size={16}/></button>):<button className="primary" onClick={()=>{const action=confirm.action;setConfirm(null);action()}}>Conferma</button>}</div></>}</dialog></div>}
+</main><footer className="footer"><div className="tools-footer-brand"><ToolsGlyph className="tools-footer-icon"/><div><b>Epinoia Tools Community</b><span>Edizione Community · strumenti locali</span></div></div><div className="footer-links"><a className="text-button" href={routeFor('privacy').path} onClick={e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();navigate('privacy')}}>Privacy e cookie</a></div><small>v3.6.1-community.1</small></footer>
+<ToolDock page={page} kind={q.kind} go={navigate} openTool={openTool}
+ action={page==='editor'&&<button type="button" className="dock-pdf primary" disabled={busy} onClick={()=>exportPDF()}>
+  <span>{busy?<LoaderCircle className="spin" size={15}/>:<Download size={15}/>} PDF</span>
+  <span className="sr-only">{q.kind==='proforma'?'Totale pro forma':'Totale preventivo'}</span>
+  <b>{money(t.total)}</b>
+ </button>}/>
+<input hidden ref={importRef} type="file" accept=".json,application/json" onChange={loadJSON}/><input hidden ref={logoRef} type="file" accept="image/png,image/jpeg,image/webp" onChange={chooseLogo}/>{message&&<div role={problem?'alert':'status'} className={'toast'+(problem?' toast-error':'')}>{problem?<AlertCircle size={20}/>:<CheckCircle2 size={20}/>}<span>{message}</span><button className="icon-btn" aria-label="Chiudi notifica" onClick={()=>setMessage('')}><X size={16}/></button></div>}<dialog ref={dialogRef} onCancel={()=>setConfirm(null)} className="modal">{confirm&&<><h2>{confirm.title}</h2><p>{confirm.body}</p><div className="actions"><button className="secondary" onClick={()=>setConfirm(null)} autoFocus>Annulla</button>{confirm.choices?confirm.choices.map(c=><button key={c.label} className="secondary destination-choice" onClick={()=>{setConfirm(null);c.action()}}>{c.label}<ArrowRight size={16}/></button>):<button className="primary" onClick={()=>{const action=confirm.action;setConfirm(null);action()}}>Conferma</button>}</div></>}</dialog></div>}
 export default App;

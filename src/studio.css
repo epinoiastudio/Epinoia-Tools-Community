@@ -266,11 +266,6 @@
  .app button:not(:disabled):active {transform:none;scale:1}
 }
 
-/* Compact language control, adjacent to the theme switch on both docks. */
-.app .dock-rail>button.nav-language{justify-content:center;align-items:center;color:var(--muted);gap:3px}
-.app .dock-rail .language-code{font-size:12px;font-weight:650;letter-spacing:.04em;line-height:20px}
-@media(min-width:761px){.app .header-navigation .dock-rail>button.nav-language{width:38px;padding-inline:0}.app .nav-language .nav-label-short{display:none}}
-@media(max-width:760px){.app .dock-rail>button.nav-language .language-code{height:19px}.app .nav-language .nav-label-short{display:block;font-size:10px}}
 
 /* Animate colours in place so the canvas stays live and taps reach the
    controls even when a user reverses the theme switch mid-transition. */
@@ -283,7 +278,7 @@
    transition:color .26s ease,background-color .26s ease,border-color .26s ease,transform .2s var(--ease);
  }
  html.theme-swap .tool-art stop {transition:stop-color .26s ease}
- .app .nav-theme .nav-symbol svg {animation:theme-icon-in .26s var(--ease)}
+ .app .nav-theme svg {animation:theme-icon-in .26s var(--ease)}
  .app :is(.utility-fields,.qr-preview) {animation:none}
  .app .utility-card {animation:rise .32s var(--ease) backwards}
  .app .utility-result {animation-delay:48ms}
@@ -363,4 +358,118 @@
 }
 @media(max-width:360px) {
  .app .editor-top>div:first-child>p {font-size:13px}
+}
+
+/* Header preferences and compact workspace */
+.app .top>.top-right{display:flex;align-items:center;gap:4px}
+.app .top-right :is(.nav-theme,.nav-language){
+ display:inline-flex;align-items:center;justify-content:center;flex:none;
+ width:42px;height:44px;background:transparent;color:var(--text);border:0;
+ border-radius:14px;padding:0;cursor:pointer
+}
+.app .top-right .language-code{font-size:13px;font-weight:650;letter-spacing:.025em}
+.app .top-right .nav-theme svg{width:19px;height:19px}
+.app .top-right .studio-header{margin-left:8px}
+.app .top-right :is(.nav-theme,.nav-language):is(:hover,:focus-visible),
+.app .archive-options>button[aria-expanded=true]{background:var(--soft);color:var(--action)}
+.app .dock-menu-heading{align-items:center}
+.app .dock-menu-title>b{font-size:17px}
+.app .dock-menu-heading button{min-width:40px;min-height:40px}
+.app .dock-category button:focus-visible{outline-offset:-2px}
+@media(min-width:761px) and (max-width:980px){
+ .app .top{padding-inline:16px;gap:8px}
+ .app .top>.top-right{gap:0}
+ .app .top-right .studio-header{margin-left:4px}
+ .app .header-navigation .dock-rail>button{padding-inline:7px;gap:5px}
+}
+@media(min-width:761px) and (max-height:595px){
+ .app .header-navigation .dock-menu{padding:10px 14px;max-height:calc(100dvh - 99px)}
+ .app .header-navigation .dock-menu-heading{padding:0 2px 6px}
+ .app .header-navigation .dock-category{gap:1px;padding-top:8px}
+ .app .header-navigation .dock-category>span{padding-block:3px}
+ .app .header-navigation .dock-category>button{min-height:44px;align-items:center;padding:5px}
+ .app .header-navigation .dock-tool-label small{display:none}
+}
+@media(max-width:760px){
+ .app .top{gap:5px}
+ .app .top>.top-right{gap:0}
+ .app .top-right .studio-header{margin-left:4px}
+ .app .mobile-workspace-dock{
+  display:flex;flex-direction:row;align-items:center;gap:6px;max-width:468px;padding:5px 6px;
+  border-radius:25px;bottom:max(9px,env(safe-area-inset-bottom))
+ }
+ .app .mobile-workspace-dock .dock-rail{flex:1;min-width:0}
+ .app .mobile-workspace-dock .nav-label-short{font-size:11px;line-height:1.15}
+ .app .mobile-workspace-dock .dock-rail>button{height:50px;min-height:50px;gap:3px}
+ .app .mobile-workspace-dock .dock-rail>button:after{bottom:1px}
+ .app .dock-document{display:contents}
+ .app .mobile-workspace-dock .dock-pdf{
+  flex:0 0 32%;min-width:0;min-height:49px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;line-height:1.14;
+  padding:6px;border-radius:20px;font-size:13px
+ }
+ .dock-pdf>span:first-child{display:inline-flex;align-items:center;gap:6px}
+ .dock-pdf>b{font-size:12px;max-width:100%;overflow-wrap:anywhere;white-space:normal;font-variant-numeric:tabular-nums}
+ .app .mobile-workspace-dock .dock-menu{
+  max-height:calc(100dvh - 110px - env(safe-area-inset-bottom) - env(safe-area-inset-top));
+  padding:10px 12px 12px;border-radius:20px
+ }
+ .app .mobile-workspace-dock .dock-menu-heading{padding:0 0 7px 5px}
+ .app .mobile-workspace-dock .dock-menu-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .app .mobile-workspace-dock .dock-category{display:contents}
+ .app .mobile-workspace-dock .dock-category>span,
+ .app .mobile-workspace-dock .dock-category>button>svg{display:none}
+ .app .mobile-workspace-dock .dock-category>button{
+  min-width:0;min-height:58px;gap:9px;padding:7px 9px;
+  font-size:13px;line-height:1.22;color:var(--text);border:1px solid var(--line);border-radius:11px
+ }
+ .app .mobile-workspace-dock .dock-category>button.current{
+  background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:var(--accent);color:var(--action)
+ }
+ .app .mobile-workspace-dock .dock-category>button:before{display:none}
+ .app .mobile-workspace-dock .dock-category>button>.nav-symbol{width:22px;min-width:22px;color:var(--accent)}
+ .app .mobile-workspace-dock .dock-tool-label{overflow-wrap:break-word;font-size:inherit}
+ .app .archive-row .archive-row-actions{flex:1 1 100%;justify-content:flex-start;gap:7px}
+}
+@media(max-width:374px){
+ .app .top-right .studio-header{width:38px;min-width:38px;padding:0;justify-content:center;margin-left:2px}
+ .app .top-right .studio-header>span{display:none}
+ .app .top-right .studio-header svg{width:18px;height:18px}
+}
+@media(max-width:365px){
+ .app .top{padding-inline:9px}
+ .app .top .brand{gap:4px;font-size:18px}
+ .app .top-right :is(.nav-theme,.nav-language){width:36px}
+ .app .mobile-workspace-dock .nav-label-short{font-size:10px}
+ .app .mobile-workspace-dock .dock-category>button{gap:6px;padding:6px;font-size:12px}
+ .app .mobile-workspace-dock .dock-pdf>b{font-size:11px}
+}
+@media(max-width:760px) and (max-height:490px){
+ .app .mobile-workspace-dock .dock-category>button{min-height:44px;padding-block:4px}
+ .app .mobile-workspace-dock .dock-menu{padding-block:5px 8px;max-height:calc(100dvh - 88px - env(safe-area-inset-bottom))}
+ .app .mobile-workspace-dock .dock-menu-heading{padding-block:0 4px}
+}
+@media(max-width:760px) and (max-height:350px){
+ .app .mobile-workspace-dock .dock-category>button{min-height:40px}
+ .app .mobile-workspace-dock .dock-menu-categories{gap:3px}
+ .app .mobile-workspace-dock .dock-menu-heading{padding-bottom:0}
+}
+.app .archive-options{display:contents}
+.app .archive-options>.icon-btn{width:44px;height:44px}
+.app .archive-more:not([hidden]){
+ display:grid;flex:1 1 100%;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:4px;border-top:1px solid var(--line);padding-top:7px;margin-top:3px
+}
+.app .archive-row:has(.archive-more:not([hidden])) .archive-row-actions{flex-basis:100%}
+.app .archive-more>button{
+ display:flex;align-items:center;justify-content:flex-start;gap:7px;min-height:44px;
+ font-size:13px;font-weight:600;line-height:1.3;text-align:left;
+ border:0;border-radius:10px;padding:7px 9px;color:var(--text);background:transparent
+}
+.app .archive-more>button svg{flex:none}
+.app .archive-more>button.danger{color:#ae2340}
+:root[data-theme=dark] .app .archive-more>button.danger{color:#ffb6bf}
+.app .archive-more>button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--accent) 12%,transparent)}
+@media(min-width:761px){
+ .app .archive-more:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}
 }

@@ -57,6 +57,8 @@ export function ToolShelf({initialCategory,onOpen,go,heading}:HomeProps){
     const pins=shortcuts.favorites;
     update({...shortcuts,favorites:pins.includes(id)?pins.filter(key=>key!==id):[...pins,id]});
   }
+  // Retain full history so unpinning restores the original position.
+  const recent=shortcuts.recent.filter(id=>!shortcuts.favorites.includes(id));
   function links(list:ToolId[]){
     return list.map(id=>{
       const tool=tools.find(t=>t.id===id)!;
@@ -138,9 +140,9 @@ export function ToolShelf({initialCategory,onOpen,go,heading}:HomeProps){
             </button>)}
         </div>
       </div>
-      {(shortcuts.favorites.length>0||shortcuts.recent.length>0)&&<nav className="shortcut-strip" aria-label="Accesso rapido">
+      {(shortcuts.favorites.length>0||recent.length>0)&&<nav className="shortcut-strip" aria-label="Accesso rapido">
         {shortcuts.favorites.length>0&&<div><b><Star size={16}/> Preferiti</b>{links(shortcuts.favorites)}</div>}
-        {shortcuts.recent.length>0&&<div><b><History size={16}/> Recenti</b>{links(shortcuts.recent)}
+        {recent.length>0&&<div><b><History size={16}/> Recenti</b>{links(recent)}
           <button type="button" onClick={()=>update({...shortcuts,recent:[]})} aria-label="Svuota recenti" title="Svuota recenti"><X size={15}/></button>
         </div>}
       </nav>}
