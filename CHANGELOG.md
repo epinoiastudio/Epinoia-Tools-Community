@@ -2,7 +2,16 @@
 
 This file records public Community releases and notable changes. For downloadable source, see [GitHub Releases](https://github.com/epinoiastudio/Epinoia-Tools-Community/releases).
 
-## Unreleased
+## [3.7.0-community.1](https://github.com/epinoiastudio/Epinoia-Tools-Community/releases/tag/v3.7.0-community.1) — 2026-12-20
+
+- Added GitHub and product links to the bilingual homepage. The seven tools still run locally.
+- Added localized link previews with static artwork. Working documents never appear in these images.
+- Corrected the import order when starting the development server.
+
+### Changes since the previous tag
+
+- Added the Epimind example and a local quote-to-plan workflow.
+- Improved the PDF controls, theme startup and archive navigation on small screens.
 
 - Added a public roadmap, contribution issue templates and links from the README.
 

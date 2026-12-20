@@ -1,3 +1,4 @@
+import {shareTags} from '../src/share.mjs';
 import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -12,7 +13,8 @@ export function renderPage(template,route){
  const en=route.locale==='en',localRoutes=en?englishRoutes:routes,localGuides=en?englishGuides:guides;const g=localGuides[route.id];
  const link=r=>'<a href="'+esc(r.path)+'">'+esc(r.title.split(' | ')[0])+'</a>';
  const guide=g?'<section class="tool-guide"><h2>'+esc(g.heading)+'</h2><p>'+esc(g.intro)+'</p><ol>'+g.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><p>'+esc(g.tip)+'</p><nav aria-label="'+(en?'Related tools':'Strumenti correlati')+'">'+g.related.map(id=>{const r=localRoutes.find(item=>item.id===id&&item.public);if(!r)throw Error('Related route missing: '+id);return link(r)}).join(' ')+'</nav></section>':'';
- const preview=route.id==='epimind'?'<meta data-epimind-preview property="og:image" content="https://epinoia-tools-community.pages.dev/epimind.png"><meta data-epimind-preview property="og:image:alt" content="Epimind · One memory. Every AI."><meta data-epimind-preview name="twitter:card" content="summary_large_image">'+'<meta data-epimind-preview property="og:title" content="'+esc(route.title)+'"><meta data-epimind-preview property="og:description" content="'+esc(route.description)+'">' :'';
+ const preview=Object.entries(shareTags(route)).map(([key,value])=>
+  '<meta data-share '+(key.startsWith('og:')?'property':'name')+'="'+key+'" content="'+esc(value)+'">').join('');
  const fallback='<main class="seo-start"><h1>'+esc(route.title)+'</h1><p>'+esc(route.description)+'</p><p>'+(en?'JavaScript is required to use the interactive tools.':'Per utilizzare gli strumenti interattivi è necessario JavaScript.')+'</p>'+guide+'<nav aria-label="'+(en?'Available tools':'Strumenti disponibili')+'"><ul>'+localRoutes.filter(r=>r.public).map(r=>'<li>'+link(r)+'</li>').join('')+'</ul></nav><a href="'+localRoutes.find(r=>r.id==='privacy').path+'">'+(en?'Privacy and how it works':'Privacy e funzionamento')+'</a> · <a href="'+(en?routes:englishRoutes).find(r=>r.id===route.id).path+'">'+(en?'Italiano':'English')+'</a></main>';
  if(!/<div id="root">\s*<\/div>/.test(template))throw Error('Root HTML mancante');
  return template.replace('</head>',preview+'</head>').replace('<html lang="it">','<html lang="'+(en?'en':'it')+'">').replace(/<meta name="robots" content="[^"]*">/,'<meta name="robots" content="noindex,nofollow">').replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(route.description)+'">').replace(/<title>.*?<\/title>/,'<title>'+esc(route.title)+'</title>').replace(/<link\s+rel="canonical"[^>]*>/g,'').replace(/<div id="root">\s*<\/div>/,()=>'<div id="root">'+fallback+'</div>');

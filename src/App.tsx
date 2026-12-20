@@ -1,3 +1,4 @@
+import {lazy,Suspense,useEffect,useId,useLayoutEffect,useMemo,useRef,useState,type ReactNode,type ChangeEvent} from 'react';
 import './profile.css';
 import {ProfileControl} from './ProfileControl';
 import {documentFields} from './profile';
@@ -8,7 +9,6 @@ const ToolGuide=lazy(()=>import('./ToolGuide'));
 const PrivacyPage=lazy(()=>import('./PrivacyPage'));
 import {locale,navigateLanguage} from './locale';
 import {routeFromPath,routeFor,updateMetadata,type Page} from './routes';
-import {lazy,Suspense,useEffect,useId,useLayoutEffect,useMemo,useRef,useState,type ReactNode,type ChangeEvent} from 'react';
 import {ArrowDown,ArrowUp,ArrowLeft,ArrowRight,ArrowUpRight,Check,ChevronDown,Copy,Download,FileText,FolderOpen,Grid2X2,ImagePlus,ReceiptText,Home,Info,Monitor,Moon,Plus,ShieldCheck,Sun,Trash2,Upload,X,Eye,PenLine,Palette,Building2,UserRound,ListOrdered,Settings2,LoaderCircle,CheckCircle2,AlertCircle} from 'lucide-react';
 import {type Quote,type Party,type Item,partyFields,newQuote,newItem,calculate,money,formatDate,partyLines,decimal,errors,validateImport,example,ink,uid,documentName,documentSlug,documentDisclaimer,newProforma,copyAsProforma,newWithBrand,type DocumentKind} from './model';
 import {saveDraft,download,logoFromFile,logoFromDataURL} from './storage';
@@ -247,7 +247,7 @@ return <div className="app" data-page={page}><div className="reading-progress" a
 {page==='drafts'&&<Suspense fallback={<div className="utility-loading" role="status"><LoaderCircle className="spin" size={24}/> Apertura archivio…</div>}><ArchivePage Paper={Paper} heading={heading} onNew={newArchiveTool} onOpenQuote={openArchivedQuote} onOpenWork={openArchivedWork} onQuoteChange={changedQuote} onWorkChange={changedWork}/></Suspense>}
 {page==='privacy'&&<Suspense fallback={<LoaderCircle className="spin"/>}><PrivacyPage heading={heading} system={theme==='system'} onArchive={()=>navigate('drafts')} onSystem={()=>setTheme('system')}/></Suspense>}
 {page!=='home'&&page!=='privacy'&&page!=='drafts'&&<Suspense fallback={null}><ToolGuide routeId={routeFor(page,q.kind).id} onOpen={openTool}/></Suspense>}
-</main><footer className="footer"><div className="tools-footer-brand"><ToolsGlyph className="tools-footer-icon"/><div><b>Epinoia Tools Community</b><span>Edizione Community · strumenti locali</span></div></div><div className="footer-links"><a className="text-button" href={routeFor('privacy').path} onClick={e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();navigate('privacy')}}>Privacy e cookie</a></div><small>v3.6.1-community.1</small></footer>
+</main><footer className="footer"><div className="tools-footer-brand"><ToolsGlyph className="tools-footer-icon"/><div><b>Epinoia Tools Community</b><span>Edizione Community · strumenti locali</span></div></div><div className="footer-links"><a className="text-button" href={locale==='en'?'https://tools.epinoiastudio.it/en/':'https://tools.epinoiastudio.it/'} target="_blank" rel="noopener noreferrer">Epinoia Tools ↗</a><a className="text-button" href="https://github.com/epinoiastudio/Epinoia-Tools-Community" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a className="text-button" href={routeFor('privacy').path} onClick={e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();navigate('privacy')}}>Privacy e cookie</a></div><small>v3.7.0-community.1</small></footer>
 <ToolDock page={page} kind={q.kind} go={navigate} openTool={openTool}
  action={page==='editor'&&<button type="button" className="dock-pdf primary" disabled={busy} onClick={()=>exportPDF()}>
   <span>{busy?<LoaderCircle className="spin" size={15}/>:<Download size={15}/>} PDF</span>

@@ -1,4 +1,9 @@
 {
+  "Epinoia Tools ↗": "Epinoia Tools ↗",
+  "GitHub ↗": "GitHub ↗",
+  "GitHub": "GitHub",
+  "Epidrop": "Epidrop",
+  "v3.7.0-community.1": "v3.7.0-community.1",
   "Epimind": "Epimind",
   "Chiudi": "Close",
   "DOCUMENTO NON FISCALE": "NOT A TAX INVOICE",
@@ -751,7 +756,7 @@
   "Chi ospita questa edizione è responsabile della propria informativa, dei log tecnici e dei servizi eventualmente aggiunti. Non usare dati reali in demo, issue o test. I preventivi e le pro forma non sono fatture fiscali.": "Anyone hosting this edition is responsible for their own privacy notice, technical logs and any additional services. Do not use real data in demos, issues or tests. Quotes and pro forma documents are not tax invoices.",
   "Inserisci un indirizzo completo, es. https://example.com.": "Enter a complete address, e.g. https://example.com.",
   "I preferiti e gli ultimi tre strumenti sono memorizzati sul dispositivo; i recenti si aggiornano automaticamente durante la navigazione. Puoi rimuovere i preferiti e svuotare i recenti dalla home. Il profilo attività contiene soltanto i dati professionali e il kit grafico che scegli di salvare; non è un account e non contiene i dati dei clienti, i documenti o gli importi. Puoi aggiornare o eliminare il profilo nei relativi controlli.": "Favourites and the last three tools are stored on your device; recent tools update automatically as you navigate. You can remove favourites and clear recent tools from the home page. The business profile contains only the business details and brand kit you choose to save; it is not an account and does not contain customer data, documents or amounts. You can update or delete the profile using its controls.",
-  "Otto strumenti per il tuo lavoro. Sette gratuiti nel browser, più Epimind per condividere la memoria tra ChatGPT e Claude.": "Eight tools for your work. Seven free browser tools, plus Epimind for sharing memory between ChatGPT and Claude.",
+  "Sette strumenti open source per preventivi, immagini e progetti. Tutto nel browser, senza registrazione.": "Seven open-source tools for quotes, images and projects. Work in your browser without signing up.",
   "Gestisci prezzi, progetti e decisioni.": "Manage pricing, projects and decisions.",
   "Epimind si apre su un sito separato e richiede l’accesso con ChatGPT per usare la memoria. Nessuna bozza o informazione dell’archivio locale viene trasferita.": "Epimind opens on a separate site and requires ChatGPT sign-in to use memory. No drafts or information from the local archive are transferred.",
   "8 strumenti · 3 categorie": "8 tools · 3 categories",

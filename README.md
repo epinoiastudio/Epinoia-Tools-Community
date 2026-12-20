@@ -6,7 +6,7 @@ Create quotes, calculate prices, generate QR codes, edit images, build brand kit
 
 [**Try the live demo (English)**](https://epinoia-tools-community.pages.dev/en/) · [Italiano](https://epinoia-tools-community.pages.dev/) · [Report a bug or suggest an improvement](https://github.com/epinoiastudio/Epinoia-Tools-Community/issues) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
-[![Epinoia Tools Community homepage in dark mode](docs/screenshots/homepage.webp)](https://epinoia-tools-community.pages.dev/en/)
+[![Epinoia Tools Community homepage in dark mode](docs/screenshots/homepage-370.png)](https://epinoia-tools-community.pages.dev/en/)
 
 *Actual screenshot of the Community edition. Open the live demo to try all seven tools.*
 
@@ -18,6 +18,12 @@ Create quotes, calculate prices, generate QR codes, edit images, build brand kit
 - **Bilingual:** English and Italian interface and locale-aware document exports.
 
 This independent community edition is derived from Epinoia Tools v3.4.1 and is separate from the hosted commercial site.
+
+## 3.7.0-community.1 · Explore the projects
+
+The homepage links to the [Epidrop Mac beta](https://tools.epinoiastudio.it/en/apps/epidrop/) and includes a local Epimind walkthrough. The [main website](https://tools.epinoiastudio.it/en/) hosts the app download. Neither product is required for the seven tools. No document or local work is included in outgoing links or social previews.
+
+The MIT license covers the Community source code. Epidrop and Epimind are separate products. Their branding, including the Cometa and Crescenti illustrations, belongs to Epinoia and is not licensed under MIT.
 
 ## 3.6.1-community.1 · Navigation
 

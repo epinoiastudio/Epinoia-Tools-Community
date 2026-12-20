@@ -1,12 +1,12 @@
 # Community roadmap
 
-Last updated: 14 December 2026.
+Last updated: 20 December 2026.
 
 Our priority is to make the seven existing tools useful, reliable and easy to contribute to. This is a direction, not a promise of features or delivery dates.
 
 ## Now — quality and feedback
 
-- Correct remaining Italian text in the English QR code generator (empty preview and waiting state).
+- Keep regression coverage for the QR preview and empty states in both languages.
 - Manually check PDF exports, QR decoding, image exports, local saving and imports using synthetic data on desktop and mobile.
 - Review keyboard navigation, focus, contrast and reduced-motion behaviour.
 - Gather feedback from real users and prioritise reproducible problems.

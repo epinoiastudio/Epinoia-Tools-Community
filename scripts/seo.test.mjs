@@ -19,3 +19,13 @@ test('Epimind shares an image, never local work, in each language',()=>{
   assert.ok(!renderPage(html,pages[0],true).includes('epimind.png'));
  }
 });
+
+test('social cards are localized, unique and restricted to public pages',()=>{
+ for(const r of [...routes,...englishRoutes]){
+  const page=renderPage(html,r,true);
+  for(const name of ['og:title','og:description','og:image','og:url','twitter:card']){
+   assert.equal(page.split('"'+name+'"').length-1,r.public?1:0,r.path+' '+name);
+  }
+  if(r.public&&r.id!=='epimind')assert.ok(page.includes('/'+(r.id==='epidrop'?'epidrop':'share')+'-'+(r.locale||'it')+'.png'));
+ }
+});

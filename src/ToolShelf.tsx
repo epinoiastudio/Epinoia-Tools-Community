@@ -1,3 +1,4 @@
+import {locale} from './locale';
 import {readShortcuts,saveShortcuts,type Shortcuts} from './shortcuts';
 import {useLayoutEffect,useRef,useState, type MouseEvent, type RefObject} from 'react';
 import {Star,History,X,ArrowDown, ArrowUpRight, Calculator, CalendarDays, FileText,
@@ -119,9 +120,9 @@ export function ToolShelf({initialCategory,onOpen,go,heading}:HomeProps){
   }
   return <div className="tools-desk">
     <section className="tools-intro">
-      <div className="intro-type"><span className="eyebrow">EDIZIONE COMMUNITY</span>
+      <div className="intro-type"><div className="community-kicker"><span className="eyebrow">EDIZIONE COMMUNITY</span><a className="archive-link" href="https://github.com/epinoiastudio/Epinoia-Tools-Community" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={17} aria-hidden="true"/></a></div>
         <h1 ref={heading} tabIndex={-1}>Strumenti per <em>chi crea.</em></h1>
-        <p>Otto strumenti per il tuo lavoro. Sette gratuiti nel browser, più Epimind per condividere la memoria tra ChatGPT e Claude.</p>
+        <p>Sette strumenti open source per preventivi, immagini e progetti. Tutto nel browser, senza registrazione.</p>
         <div className="intro-actions">
           <button type="button" className="explore" onClick={explore}>Esplora gli strumenti <ArrowDown size={18}/></button>
           {archiveLink}
@@ -129,6 +130,18 @@ export function ToolShelf({initialCategory,onOpen,go,heading}:HomeProps){
       </div>
       <ToolsStack/>
     </section>
+    <nav className="community-products" aria-label={locale==='en'?'Explore Epinoia':'Scopri Epinoia'}>
+      <a href={locale==='en'?'https://tools.epinoiastudio.it/en/apps/epidrop/':'https://tools.epinoiastudio.it/app/epidrop/'} target="_blank" rel="noopener noreferrer">
+        <img alt="" src="/epidrop-cometa.svg"/>
+        <div><strong>Epidrop</strong><span>{locale==='en'?'Convert files with a gesture on Mac.':'Converti i file con un gesto sul Mac.'}</span></div>
+        <ArrowUpRight aria-hidden="true"/>
+      </a>
+      <a href={toolPath('epimind')} onClick={e=>follow(e,()=>onOpen('epimind','Tutti'))}>
+        <img alt="" src="/epimind-crescenti.svg"/>
+        <div><strong>Epimind</strong><span>{locale==='en'?'Try shared memory for ChatGPT and Claude.':'Prova la memoria condivisa tra ChatGPT e Claude.'}</span></div>
+        <ArrowUpRight aria-hidden="true"/>
+      </a>
+    </nav>
     <section ref={shelf} id="catalog" className="tool-shelf" tabIndex={-1} aria-labelledby="shelf-title">
       <div className="shelf-head">
         <h2 id="shelf-title">Strumenti</h2>
