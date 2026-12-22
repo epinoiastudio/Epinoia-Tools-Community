@@ -189,6 +189,7 @@
 .app .tool-guide a:hover {text-decoration:underline}
 .app .tool-guide-studio {display:flex;align-items:baseline;gap:10px 24px;flex-wrap:wrap}
 .app .footer {padding:30px var(--gutter);font-size:13px;gap:16px}
+.footer .footer-vat {font-size:12px;line-height:1.5;font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted);user-select:text}
 .app .tools-footer-brand span,.app .footer .text-button,.app .studio-footer {font-size:14px}
 @media(min-width:761px) and (max-width:1070px){
  .app .editor-actions {align-self:flex-start;justify-content:flex-start}

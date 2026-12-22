@@ -19,6 +19,10 @@ Create quotes, calculate prices, generate QR codes, edit images, build brand kit
 
 This independent community edition is derived from Epinoia Tools v3.4.1 and is separate from the hosted commercial site.
 
+## 3.7.0-community.2 · Hosted demo
+
+The operator’s VAT number appears only on the official Community demo. Self-hosted copies keep their own identity.
+
 ## 3.7.0-community.1 · Explore the projects
 
 The homepage links to the [Epidrop Mac beta](https://tools.epinoiastudio.it/en/apps/epidrop/) and includes a local Epimind walkthrough. The [main website](https://tools.epinoiastudio.it/en/) hosts the app download. Neither product is required for the seven tools. No document or local work is included in outgoing links or social previews.
